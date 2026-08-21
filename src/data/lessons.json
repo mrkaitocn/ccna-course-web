@@ -1,0 +1,483 @@
+[
+  {
+    "id": 1,
+    "day": 1,
+    "title": "Mạng máy tính là gì? Các thành phần cơ bản",
+    "short_content": "Mạng máy tính gồm thiết bị đầu cuối (PC, server), thiết bị mạng (switch, router) và môi trường truyền dẫn (cáp, không dây).",
+    "questions": "Kể tên 3 thiết bị mạng cơ bản nhất?",
+    "image_url": "/images/lesson1.jpg",
+    "detailed_content": "## Mạng Máy Tính Là Gì?\nMạng máy tính (Computer Network) là một hệ thống gồm nhiều thiết bị máy tính và các thiết bị phần cứng khác được kết nối với nhau thông qua các kênh truyền thông để chia sẻ tài nguyên và thông tin.\n\n### Thành phần cơ bản:\n1. **End Devices (Thiết bị đầu cuối):** PC, Laptop, Smartphone, Server. Đây là nơi bắt nguồn hoặc kết thúc của dữ liệu.\n2. **Intermediary Devices (Thiết bị trung gian):** Switch (chuyển mạch cục bộ), Router (định tuyến giữa các mạng), Firewall (bảo mật).\n3. **Network Media (Môi trường truyền dẫn):** Cáp đồng (Copper), Cáp quang (Fiber-optic), Sóng vô tuyến (Wireless).\n\nThiết kế mạng thường tuân theo cấu trúc phân cấp để dễ quản lý và mở rộng, ví dụ mô hình Core - Distribution - Access của Cisco.",
+    "answer_explanation": "Ba thiết bị mạng cơ bản nhất là Switch, Router và Firewall (hoặc Hub/Access Point). Giải thích: Switch dùng để kết nối các máy tính trong cùng một mạng LAN. Router dùng để kết nối và định tuyến dữ liệu giữa các mạng khác nhau (ví dụ từ mạng LAN ra Internet). Firewall giúp kiểm soát và bảo mật luồng dữ liệu ra/vào mạng."
+  },
+  {
+    "id": 2,
+    "day": 2,
+    "title": "Mô hình OSI: Tổng quan 7 lớp",
+    "short_content": "Mô hình OSI có 7 lớp: Physical, Data Link, Network, Transport, Session, Presentation, Application.",
+    "questions": "Lớp nào chịu trách nhiệm định tuyến?",
+    "detailed_content": "## Mô hình OSI (Open Systems Interconnection)\nĐược tạo ra bởi ISO để chuẩn hóa cách các máy tính giao tiếp. Gồm 7 lớp (Layer):\n\n- **Layer 7 - Application:** Giao diện với người dùng và ứng dụng (HTTP, FTP, DNS).\n- **Layer 6 - Presentation:** Mã hóa, định dạng dữ liệu (JPEG, ASCII, TLS).\n- **Layer 5 - Session:** Thiết lập, duy trì và kết thúc phiên giao tiếp.\n- **Layer 4 - Transport:** Phân mảnh dữ liệu, sửa lỗi, và điều khiển luồng (TCP, UDP).\n- **Layer 3 - Network:** Định tuyến (Routing) gói tin, gán IP logic (IPv4, IPv6, Router hoạt động ở đây).\n- **Layer 2 - Data Link:** Cung cấp địa chỉ vật lý MAC, phát hiện lỗi qua FCS (Switch hoạt động ở đây).\n- **Layer 1 - Physical:** Truyền tín hiệu bit (0 và 1) qua môi trường vật lý (Cáp, sóng, Hub).",
+    "answer_explanation": "Lớp Network (Lớp 3) chịu trách nhiệm định tuyến (Routing). Tại lớp này, các thiết bị như Router sẽ đọc địa chỉ IP đích của gói tin và quyết định đường đi tốt nhất (dựa trên bảng định tuyến) để chuyển gói tin từ mạng nguồn sang mạng đích.",
+    "image_url": "/images/lesson2.jpg"
+  },
+  {
+    "id": 3,
+    "day": 3,
+    "title": "Mô hình TCP/IP",
+    "short_content": "TCP/IP là mô hình thực tế đang dùng, gồm 4 lớp: Network Access, Internet, Transport, Application.",
+    "questions": "Lớp Internet của TCP/IP tương ứng lớp nào của OSI?",
+    "detailed_content": "## Mô Hình TCP/IP\nKhác với OSI là mô hình tham chiếu, TCP/IP là mô hình giao thức thực tế đang vận hành Internet hiện nay. Mô hình này nguyên bản có 4 lớp:\n\n1. **Application Layer:** Tương đương lớp 5, 6, 7 của OSI. Chứa các giao thức cấp cao (HTTP, SMTP, FTP).\n2. **Transport Layer:** Tương đương lớp 4 của OSI. TCP đảm bảo tin cậy, UDP ưu tiên tốc độ.\n3. **Internet Layer:** Tương đương lớp 3 (Network) của OSI. Chịu trách nhiệm định tuyến IP.\n4. **Network Access Layer:** Tương đương lớp 1 và 2 của OSI. Xử lý MAC và phần cứng vật lý.\n\nTrong thực tế cấu hình CCNA, mọi lệnh định tuyến đều tác động vào lớp Internet, trong khi cấu hình VLAN tác động vào lớp Network Access.",
+    "answer_explanation": "Lớp Internet của TCP/IP tương ứng với Lớp Network (Lớp 3) của mô hình OSI. Chức năng chính của lớp này trong cả hai mô hình là đánh địa chỉ logic (IP) và định tuyến đường đi cho dữ liệu trên toàn mạng.",
+    "image_url": "/images/lesson3.jpg"
+  },
+  {
+    "id": 4,
+    "day": 4,
+    "title": "Địa chỉ MAC là gì?",
+    "short_content": "Địa chỉ MAC là địa chỉ vật lý, dài 48 bit (vd: 00:1A:2B:3C:4D:5E), ghi cứng trên Card mạng (NIC).",
+    "questions": "Có thể thay đổi địa chỉ MAC vật lý được không?",
+    "detailed_content": "## Địa Chỉ MAC (Media Access Control)\nMAC là địa chỉ vật lý duy nhất toàn cầu được nhà sản xuất gán (ghi cứng) cho Network Interface Card (NIC).\n\n### Đặc điểm:\n- **Độ dài:** 48 bit (6 byte), thường biểu diễn bằng hệ thập lục phân (Hexadecimal).\n- **Cấu trúc:** 24 bit đầu là OUI (Organizationally Unique Identifier - Mã định danh nhà sản xuất cấp bởi IEEE). 24 bit sau là mã số do nhà sản xuất tự gán.\n- **Ví dụ:** `00:1A:2B:3C:4D:5E`\n\nTrong mạng LAN (Local Area Network), Switch dùng địa chỉ MAC để chuyển tiếp khung dữ liệu (Frame) đến đúng thiết bị đích thay vì gửi cho tất cả (Broadcast).",
+    "answer_explanation": "Về mặt vật lý (hardware), địa chỉ MAC được \"đốt\" cứng (Burned-in Address) vào chip ROM của card mạng nên KHÔNG THỂ thay đổi được. Tuy nhiên, về mặt phần mềm (software), hệ điều hành cho phép bạn giả mạo (MAC Spoofing) hoặc thay đổi địa chỉ MAC ảo để sử dụng khi kết nối mạng.",
+    "image_url": "/images/lesson4.jpg"
+  },
+  {
+    "id": 5,
+    "day": 5,
+    "title": "Lớp Mạng (Network) và Địa chỉ IP",
+    "short_content": "Địa chỉ IP là địa chỉ logic, cho phép định tuyến dữ liệu trên mạng. IPv4 dài 32 bit.",
+    "questions": "IP khác MAC ở điểm nào?",
+    "detailed_content": "## Địa Chỉ IP (Internet Protocol Address)\nKhác với MAC là địa chỉ vật lý không đổi, IP là địa chỉ logic có thể thay đổi tùy thuộc vào mạng bạn đang kết nối tới.\n\n### Chức năng chính:\nIP giúp định tuyến (Routing) dữ liệu qua nhiều mạng khác nhau trên thế giới (Internet) để đến đúng đích.\n\n### So sánh IPv4 và IPv6:\n- **IPv4:** Dài 32 bit, chia làm 4 octet (VD: `192.168.1.100`). Giới hạn khoảng 4.3 tỷ địa chỉ và đang cạn kiệt.\n- **IPv6:** Dài 128 bit, biểu diễn dạng Hex (VD: `2001:0db8:85a3::8a2e:0370:7334`). Số lượng địa chỉ gần như vô hạn, tích hợp sẵn IPsec để bảo mật.\nTrong CCNA, việc nắm vững chia mạng con (Subnetting) của IPv4 là kỹ năng bắt buộc.",
+    "answer_explanation": "Sự khác biệt lớn nhất: MAC là địa chỉ vật lý, cố định đi theo phần cứng và chỉ dùng để liên lạc trong CÙNG MỘT mạng LAN (Layer 2). IP là địa chỉ logic, có thể thay đổi tùy thuộc vào mạng bạn cắm cáp vào, và được dùng để liên lạc XUYÊN QUA các mạng khác nhau (Layer 3).",
+    "image_url": "/images/lesson5.jpg"
+  },
+  {
+    "id": 6,
+    "day": 6,
+    "title": "Giao thức ARP (Address Resolution Protocol)",
+    "short_content": "ARP dùng để tìm MAC khi biết IP. PC sẽ gửi gói ARP Request (broadcast) để hỏi.",
+    "questions": "ARP gửi ở dạng Broadcast hay Unicast?",
+    "detailed_content": "## Giao thức ARP\nMáy tính giao tiếp trên Internet dùng IP (Lớp 3), nhưng trong cùng một mạng LAN, thiết bị phải biết địa chỉ MAC (Lớp 2) của nhau để gửi Frame. **ARP là cầu nối giữa IP và MAC.**\n\n### Tiến trình hoạt động:\n1. **ARP Request:** Máy gửi (Ví dụ IP 192.168.1.5) cần gửi file cho 192.168.1.10 nhưng chưa biết MAC. Nó sẽ gửi một gói tin Broadcast hỏi toàn mạng: *\"Ai là 192.168.1.10, cho tôi xin địa chỉ MAC!\"*.\n2. **ARP Reply:** Máy 192.168.1.10 nhận được, sẽ trả lời bằng gói tin Unicast báo cáo MAC của nó.\n3. **ARP Cache:** Máy gửi lưu thông tin này vào bảng ARP Cache để lần sau gửi không cần hỏi lại.",
+    "answer_explanation": "Gói tin ARP Request (Hỏi) được gửi dưới dạng Broadcast (đến mọi máy trong mạng) vì máy gửi không biết đích đến đang ở đâu. Tuy nhiên, gói tin ARP Reply (Trả lời) được gửi dưới dạng Unicast (gửi trực tiếp) vì máy nhận đã biết chính xác địa chỉ MAC của người hỏi.",
+    "image_url": "/images/lesson6.jpg"
+  },
+  {
+    "id": 7,
+    "day": 7,
+    "title": "Hoạt động cơ bản của Switch",
+    "short_content": "Switch học địa chỉ MAC từ Source MAC của gói tin và forward/lọc dựa vào Destination MAC.",
+    "questions": "Khi Switch nhận khung có MAC đích chưa biết, nó làm gì?",
+    "detailed_content": "## Switch hoạt động như thế nào?\nSwitch Layer 2 làm 3 việc chính: Học MAC, Chuyển tiếp (Forward) và Tránh lặp vòng (Loop prevention).\n\n1. **Học MAC (Learning):** Khi nhận 1 Frame, Switch đọc địa chỉ MAC nguồn (Source MAC) và cổng nhận, ghi vào MAC Address Table.\n2. **Chuyển tiếp (Forwarding / Filtering):** Switch nhìn MAC đích (Destination MAC) trong Frame:\n   - Nếu có trong bảng MAC: Nó chỉ chuyển gói tin qua cổng tương ứng (Unicast).\n   - Nếu KHÔNG có trong bảng (Unknown Unicast) hoặc là Broadcast (FF:FF:FF:FF:FF:FF): Nó đẩy (Flood) gói tin ra TẤT CẢ các cổng ngoại trừ cổng nhận vào.\n3. Nhờ cơ chế này, Switch giúp giảm đụng độ (Collision) so với Hub cũ.",
+    "answer_explanation": "Nếu Switch nhận được một Frame với địa chỉ MAC đích KHÔNG tồn tại trong bảng MAC của nó (gọi là Unknown Unicast), Switch sẽ thực hiện hành động \"Flooding\": tức là nhân bản Frame đó và gửi ra TẤT CẢ các cổng còn lại (trừ cổng vừa nhận vào).",
+    "image_url": "/images/lesson7.jpg"
+  },
+  {
+    "id": 8,
+    "day": 8,
+    "title": "Khái niệm VLAN (Virtual LAN)",
+    "short_content": "VLAN giúp chia một Switch vật lý thành nhiều Switch logic, cách ly Broadcast domain.",
+    "questions": "Lợi ích lớn nhất của VLAN là gì?",
+    "detailed_content": "## VLAN (Virtual Local Area Network)\nMặc định, tất cả các cổng trên Switch thuộc về VLAN 1 (1 Broadcast Domain). Nếu mạng quá lớn, lượng Broadcast (như ARP) sẽ làm nghẽn mạng.\n\n### Công dụng của VLAN:\n- **Phân mảnh mạng (Segmentation):** Chia 1 Switch thành nhiều Switch logic. PC ở VLAN 10 (Kế toán) không thể giao tiếp với VLAN 20 (Nhân sự) nếu không có Router.\n- **Bảo mật:** Cô lập dữ liệu nhạy cảm.\n- **Linh hoạt:** Di chuyển nhân sự sang phòng khác nhưng cắm cáp vào Switch vẫn giữ nguyên cấu hình VLAN (nếu cấu hình động hoặc đổi cổng).\n\nLệnh cơ bản: `vlan 10`, `name KeToan`, `interface fa0/1`, `switchport access vlan 10`.",
+    "answer_explanation": "Lợi ích lớn nhất của VLAN là khả năng thu nhỏ/cách ly Broadcast Domain (vùng quảng bá) để tối ưu hiệu suất mạng, và cung cấp tính bảo mật bằng cách ngăn chặn các phòng ban khác nhau (VD: Kế Toán và Marketing) giao tiếp trực tiếp với nhau ở Layer 2.",
+    "image_url": "/images/lesson8.jpg"
+  },
+  {
+    "id": 9,
+    "day": 9,
+    "title": "Trunking và giao thức 802.1Q",
+    "short_content": "Trunk là đường nối 2 Switch, mang traffic của nhiều VLAN. 802.1Q gắn thẻ (tag) để phân biệt VLAN.",
+    "questions": "Access port khác Trunk port thế nào?",
+    "detailed_content": "## Trunking\nKhi bạn có 2 Switch, mỗi Switch đều có VLAN 10 và VLAN 20. Để các máy VLAN 10 bên này nói chuyện với VLAN 10 bên kia, bạn cần nối chúng lại.\n\nThay vì dùng 2 sợi cáp (1 cho VLAN 10, 1 cho VLAN 20), ta dùng 1 sợi duy nhất gọi là **Trunk Link**.\n\n### Giao thức 802.1Q:\nVì 1 sợi cáp Trunk mang dữ liệu của nhiều VLAN, Switch phải biết Frame nào thuộc VLAN nào. IEEE 802.1Q giải quyết bằng cách chèn thêm một nhãn (Tag) 4 byte vào giữa Ethernet Frame. Nhãn này chứa số ID của VLAN.\n\n*Lưu ý:* Native VLAN là VLAN không bị gắn Tag trên đường Trunk (Mặc định là VLAN 1).",
+    "answer_explanation": "Access Port chỉ thuộc về duy nhất MỘT VLAN và thường kết nối với các thiết bị đầu cuối như PC/Laptop (các thiết bị này không hiểu 802.1Q tag). Trunk Port có thể mang lưu lượng của NHIỀU VLAN và dùng để kết nối giữa 2 Switch (hoặc Switch với Router), nó chèn thêm 802.1Q tag vào gói tin để phân biệt các VLAN.",
+    "image_url": "/images/lesson9.jpg"
+  },
+  {
+    "id": 10,
+    "day": 10,
+    "title": "Định tuyến (Routing) là gì?",
+    "short_content": "Router kết nối các mạng khác nhau. Nó dùng bảng định tuyến (Routing Table) để chọn đường tốt nhất.",
+    "questions": "Router hoạt động ở lớp nào của mô hình OSI?",
+    "detailed_content": "## Định Tuyến (Routing)\nTrong khi Switch (Layer 2) giao tiếp dựa trên MAC trong cùng mạng LAN, thì Router (Layer 3) kết nối các mạng LAN khác nhau bằng địa chỉ IP.\n\n### Hoạt động:\n1. Nhận gói tin, kiểm tra IP đích.\n2. Tra cứu IP đích trong **Bảng định tuyến (Routing Table)**.\n3. Nếu tìm thấy tuyến đường (Route), đẩy gói tin ra cổng tương ứng (Next-hop).\n4. Nếu không thấy, và không có Default Route, Router sẽ rớt (drop) gói tin.\n\nCác tuyến đường đưa vào bảng định tuyến bằng 3 cách:\n- **Directly Connected:** Mạng cắm trực tiếp vào cổng Router.\n- **Static Route:** Kỹ sư mạng tự gõ lệnh thủ công.\n- **Dynamic Route:** OSPF, EIGRP tự động học.",
+    "answer_explanation": "Router hoạt động ở Lớp 3 (Network Layer) của mô hình OSI. Nhiệm vụ chính của nó là kiểm tra địa chỉ IP đích trong gói tin (Packet) và ra quyết định chuyển tiếp dựa vào Bảng định tuyến (Routing Table).",
+    "image_url": "/images/lesson10.jpg"
+  },
+  {
+    "id": 11,
+    "day": 11,
+    "title": "Cấu hình cơ bản thiết bị Cisco (IOS)",
+    "short_content": "Hai chế độ chính của Cisco IOS là User EXEC (>) và Privileged EXEC (#). Bạn dùng lệnh 'enable' để vào chế độ Privileged và 'configure terminal' để vào chế độ cấu hình (Global Configuration).",
+    "questions": "Lệnh nào dùng để lưu cấu hình đang chạy (running-config) vào bộ nhớ NVRAM để không bị mất khi khởi động lại?",
+    "detailed_content": "## Cấu hình cơ bản Cisco IOS\nHệ điều hành IOS của Cisco có kiến trúc phân cấp rất rõ ràng nhằm bảo vệ thiết bị.\n\n### 1. Các chế độ dòng lệnh (CLI Modes)\n- **User EXEC Mode (`Router>`):** Chế độ xem cơ bản, bị giới hạn các lệnh. Không thể thay đổi cấu hình.\n- **Privileged EXEC Mode (`Router#`):** Chế độ đặc quyền. Chứa toàn bộ các lệnh kiểm tra và debug. Dùng lệnh `enable` từ User mode để vào đây.\n- **Global Configuration Mode (`Router(config)#`):** Nơi bạn gõ các lệnh làm thay đổi trạng thái của toàn thiết bị. Dùng lệnh `configure terminal` từ Privileged mode.\n- **Specific Configuration Mode (`Router(config-if)#`):** Cấu hình chi tiết cho một cổng (interface) hoặc một giao thức định tuyến cụ thể.\n\n### 2. Các lệnh cấu hình cơ bản nhất\n```text\nRouter> enable\nRouter# configure terminal\nRouter(config)# hostname R1\nR1(config)# enable secret cisco123  (Đặt mật khẩu mã hóa cho chế độ enable)\nR1(config)# line console 0\nR1(config-line)# password cisco\nR1(config-line)# login\nR1(config-line)# exit\n```\n\n### 3. Lưu cấu hình\nMọi lệnh bạn gõ sẽ lưu ngay vào RAM (gọi là `running-config`). Khi cúp điện, RAM sẽ xóa sạch. Để lưu vĩnh viễn, bạn phải copy sang NVRAM (`startup-config`).",
+    "answer_explanation": "Lệnh chính xác là `copy running-config startup-config` (viết tắt `copy run start`) hoặc lệnh `write memory` (viết tắt `wr`). Lệnh này lấy toàn bộ cấu hình đang chạy trên RAM lưu xuống chip NVRAM, giúp thiết bị giữ được cấu hình sau khi khởi động lại.",
+    "image_url": "/images/lesson11.jpg"
+  },
+  {
+    "id": 12,
+    "day": 12,
+    "title": "VLAN (Virtual LAN) Nâng cao",
+    "short_content": "VLAN phân mảnh một mạng LAN vật lý thành nhiều mạng logic, giảm thiểu miền quảng bá (Broadcast Domain) và tăng cường bảo mật.",
+    "questions": "Khi tạo VLAN 10 và gán cổng Fa0/1 vào VLAN 10, máy tính cắm vào Fa0/1 có thể ping được máy cắm vào Fa0/2 thuộc VLAN 20 không?",
+    "detailed_content": "## Khái niệm VLAN Nâng Cao\nThay vì phải mua 3 con Switch vật lý cho 3 phòng ban (Kế toán, Nhân sự, IT), bạn chỉ cần 1 con Switch và chia nó thành 3 VLAN. \n\n### Tại sao phải dùng VLAN?\n1. **Hiệu suất (Giảm Broadcast):** ARP request hoặc DHCP discover là luồng Broadcast. Mặc định mọi cổng trên Switch (VLAN 1) đều nhận Broadcast này. VLAN cô lập các luồng này lại.\n2. **Bảo mật:** Tách biệt traffic. Phòng Kế toán sẽ không bao giờ \"bắt gói tin\" (sniff) được dữ liệu của phòng Nhân sự ở Layer 2.\n3. **Linh hoạt:** Di chuyển nhân viên Kế toán sang tầng khác, chỉ cần đổi VLAN trên cổng Switch mới, không cần chạy lại cáp.\n\n### Cấu hình VLAN cơ bản\n```text\nSwitch(config)# vlan 10\nSwitch(config-vlan)# name KETOAN\nSwitch(config-vlan)# exit\nSwitch(config)# interface fastEthernet 0/1\nSwitch(config-if)# switchport mode access\nSwitch(config-if)# switchport access vlan 10\n```\n\n*Lưu ý:* Mặc định toàn bộ Switch Cisco đều ở `VLAN 1`. `VLAN 1` cũng là Management VLAN và Native VLAN mặc định, điều này dẫn đến rủi ro bảo mật nếu không thay đổi.",
+    "answer_explanation": "KHÔNG. Hai máy tính thuộc 2 VLAN khác nhau nằm ở 2 mạng con (Subnet/Broadcast Domain) hoàn toàn khác nhau. Switch (Layer 2) chỉ có thể chuyển dữ liệu TRONG CÙNG một VLAN. Để 2 VLAN nói chuyện với nhau, bạn bắt buộc phải cần một thiết bị Layer 3 (Router hoặc Switch Layer 3) để thực hiện tính năng Inter-VLAN Routing.",
+    "image_url": "/images/lesson12.jpg"
+  },
+  {
+    "id": 13,
+    "day": 13,
+    "title": "Giao thức Trunking (802.1Q) & DTP",
+    "short_content": "Trunk Link là đường kết nối mang dữ liệu của nhiều VLAN. IEEE 802.1Q là chuẩn chèn thêm nhãn (Tag) 4-byte vào Frame Ethernet.",
+    "questions": "Native VLAN là gì và tại sao nó lại tiềm ẩn rủi ro bảo mật?",
+    "detailed_content": "## 802.1Q Trunking\nKhi mạng của bạn có 2 Switch và có nhiều VLAN kéo dài qua cả 2 Switch đó, việc kết nối bằng một sợi cáp cho từng VLAN là không khả thi. Cáp **Trunk** sinh ra để cõng lưu lượng của MỌI VLAN.\n\n### Cơ chế chèn nhãn (Tagging)\nPC không biết VLAN là gì. Khi PC gửi Frame chuẩn (Untagged) vào Switch, Switch sẽ đọc cổng nhận (VD VLAN 10). Nếu Frame này phải đi qua đường Trunk, Switch sẽ **chèn nhãn 802.1Q (4-byte)** vào giữa địa chỉ Source MAC và trường Type/Length. Nhãn này chứa số 10. Switch bên kia nhận được, đọc số 10, bóc nhãn ra và chuyển xuống các cổng thuộc VLAN 10.\n\n### Dynamic Trunking Protocol (DTP)\nLà giao thức độc quyền của Cisco, giúp 2 Switch tự động thương lượng để biến cổng nối thành Trunk hoặc Access.\n- `switchport mode dynamic desirable`: Chủ động muốn làm Trunk.\n- `switchport mode dynamic auto`: Bị động, đối phương làm Trunk thì mình làm Trunk.\nKhuyến cáo bảo mật: Luôn tắt DTP bằng lệnh `switchport nonegotiate` và ép cứng cổng thành Trunk (`switchport mode trunk`).",
+    "answer_explanation": "Native VLAN là một VLAN đặc biệt trên đường Trunk KHÔNG BỊ GẮN NHÃN (Untagged). Nghĩa là mọi Frame thuộc Native VLAN khi đi qua Trunk link sẽ giữ nguyên dạng Ethernet gốc. Mặc định Native VLAN là VLAN 1. Rủi ro: Hacker có thể lợi dụng điều này để thực hiện tấn công VLAN Hopping (Double Tagging), giả mạo frame không nhãn để xâm nhập vào VLAN khác. Cách khắc phục: Luôn đổi Native VLAN sang một VLAN \"rác\" không sử dụng.",
+    "image_url": "/images/lesson13.jpg"
+  },
+  {
+    "id": 14,
+    "day": 14,
+    "title": "Giao thức VTP (VLAN Trunking Protocol)",
+    "short_content": "VTP giúp đồng bộ hóa cấu hình cơ sở dữ liệu VLAN (thêm, xóa, sửa tên VLAN) trên toàn bộ mạng Switch thay vì phải gõ thủ công từng con.",
+    "questions": "Nếu bạn mang một con Switch cũ ở kho cắm vào mạng VTP đang chạy, rủi ro lớn nhất có thể xảy ra là gì?",
+    "detailed_content": "## VTP (VLAN Trunking Protocol)\nTrong doanh nghiệp lớn có 50 con Switch, nếu thêm VLAN 50 (Marketing), bạn sẽ phải login vào 50 con Switch gõ `vlan 50`. VTP giải quyết bài toán này.\n\n### Các chế độ của VTP (VTP Modes)\n1. **VTP Server:** Chế độ mặc định. Được quyền tạo, xóa, sửa VLAN. Quảng bá sự thay đổi đó cho toàn mạng.\n2. **VTP Client:** Không được phép tạo, xóa VLAN cục bộ. Chỉ được đồng bộ (copy) bảng VLAN từ Server xuống và quảng bá tiếp.\n3. **VTP Transparent:** Không đồng bộ, tạo/xóa VLAN nội bộ độc lập. Nhưng có trách nhiệm chuyển tiếp (forward) bản tin VTP của người khác đi xuyên qua nó.\n\n### Yêu cầu để VTP đồng bộ\n- Đường truyền phải là Trunk.\n- Phải cùng VTP Domain Name.\n- Phải cùng VTP Password (nếu có cấu hình).\n- **Configuration Revision Number (CRN):** Số hiệu này tăng lên 1 mỗi lần tạo/xóa VLAN. Switch nào có CRN CAO HƠN sẽ ghi đè bảng VLAN lên toàn bộ các Switch có CRN THẤP HƠN, kể cả Server.",
+    "answer_explanation": "Rủi ro VTP Bomb. Nếu con Switch cũ trong kho mang cấu hình VTP Server hoặc Client, đồng thời nó có số Configuration Revision Number (CRN) CAO HƠN CRN của mạng hiện tại, nó sẽ QUÉT SẠCH và GHI ĐÈ toàn bộ bảng VLAN của toàn công ty bằng bảng VLAN cũ của nó. Điều này làm mất mọi VLAN và sập toàn bộ mạng LAN. Khắc phục: Đổi tên domain thành 1 tên rác rồi đổi lại, hoặc đưa nó về Transparent mode để reset CRN về 0 trước khi cắm mạng."
+  },
+  {
+    "id": 15,
+    "day": 15,
+    "title": "Spanning Tree Protocol (STP) Cơ bản",
+    "short_content": "STP (IEEE 802.1D) giúp khóa (block) các cổng kết nối vòng (Loop) để tránh bão Broadcast (Broadcast Storm), nhưng vẫn duy trì tính dự phòng.",
+    "questions": "Root Bridge trong STP được bầu chọn dựa trên tiêu chí nào?",
+    "detailed_content": "## Spanning Tree Protocol\nMạng Switch Layer 2 không có cơ chế TTL (Time To Live) như IP ở Layer 3. Nên nếu cắm nhầm cáp tạo thành một vòng tròn khép kín, một luồng Broadcast (như ARP) sẽ chạy vòng quanh mãi mãi, nhân bản liên tục (Broadcast Storm) làm sập CPU của Switch trong vài giây.\n\n### Tiến trình STP\n1. **Bầu chọn Root Bridge (Vua):** Mỗi mạng LAN chỉ có 1 Root Bridge. Thiết bị có Bridge ID (BID) thấp nhất sẽ thắng.\n2. **Xác định Root Port (Cổng về Vua):** Từ mỗi Non-Root Switch, chọn ra con đường ngắn nhất (Root Path Cost) để đi về Vua.\n3. **Xác định Designated Port (Cổng phục vụ):** Trên mỗi phân đoạn cáp (Segment), chọn ra cổng có chi phí về Vua rẻ nhất để chuyển dữ liệu.\n4. **Blocking Port:** Mọi cổng còn lại không phải Root, không phải Designated sẽ bị khóa (Block). Không nhận/chuyển frame, chỉ nghe bản tin BPDU để theo dõi trạng thái.\n\nThời gian hội tụ của chuẩn STP gốc (802.1D) mất tới 50 giây (20s Max Age + 15s Listening + 15s Learning).",
+    "answer_explanation": "Root Bridge được bầu dựa trên tham số Bridge ID (BID) thấp nhất. Cấu trúc của BID (8 byte) bao gồm: Bridge Priority (2 byte mặc định là 32768) + MAC Address của Switch (6 byte). Nếu Priority bằng nhau (như cấu hình mặc định), Switch nào được xuất xưởng cũ hơn (có địa chỉ MAC nhỏ hơn trong hệ Hex) sẽ chiến thắng làm Root Bridge. Quản trị viên thường dùng lệnh `spanning-tree vlan 1 root primary` để ép Priority xuống thấp, giành quyền Root."
+  },
+  {
+    "id": 16,
+    "day": 16,
+    "title": "Rapid STP (RSTP - 802.1w)",
+    "short_content": "RSTP là bản nâng cấp của STP, giảm thời gian hội tụ mạng từ 50 giây xuống chỉ còn 1-3 giây khi mạng xảy ra sự cố.",
+    "questions": "So với STP cũ có 5 trạng thái cổng (Disable, Block, Listen, Learn, Forward), RSTP còn bao nhiêu trạng thái?",
+    "detailed_content": "## Rapid Spanning Tree Protocol\nKhác biệt cốt lõi: Trong STP cũ, Switch phụ thuộc vào Timer tĩnh (chờ đợi 50s). Trong RSTP, các Switch chủ động trao đổi và \"bắt tay\" (Proposal/Agreement handshake) để hội tụ cực nhanh.\n\n### Các cải tiến của RSTP:\n- **Vai trò cổng (Port Roles):** Thay vì chỉ khóa cổng (Block), RSTP chia cổng bị khóa thành **Alternate Port** (Đường dự phòng về Root) và **Backup Port** (Đường dự phòng cho Designated). Nếu Root Port đứt, Alternate Port chuyển sang Forwarding ngay lập tức.\n- **BPDU:** Trong STP, chỉ Root Bridge mới sinh ra BPDU. Trong RSTP, mọi Switch đều đặn tự phát BPDU mỗi 2 giây (đóng vai trò như tín hiệu Keepalive). Nếu mất 3 nhịp BPDU (6 giây), Switch coi như đối phương đã sập.\n- **Link Types:** RSTP hoạt động cực nhanh trên đường `Point-to-Point` (Nối trực tiếp 2 Switch Full-duplex) và `Edge Port` (Nối với PC).",
+    "answer_explanation": "RSTP gom gọn chỉ còn 3 trạng thái cổng: \n1. **Discarding:** (Gộp cả Disable, Blocking và Listening của STP cũ) - Không chuyển dữ liệu, không học MAC.\n2. **Learning:** Đọc Source MAC để xây dựng bảng MAC, nhưng chưa chuyển dữ liệu người dùng.\n3. **Forwarding:** Hoạt động bình thường, chuyển dữ liệu và học MAC."
+  },
+  {
+    "id": 17,
+    "day": 17,
+    "title": "STP Toolkit: PortFast và BPDU Guard",
+    "short_content": "PortFast cho phép cổng nối với máy tính khởi động ngay lập tức thay vì đợi 30s. BPDU Guard khóa cổng đó nếu phát hiện có người cắm Switch trái phép vào.",
+    "questions": "Nếu bật PortFast trên một cổng đang nối giữa 2 con Switch, điều tồi tệ gì có thể xảy ra?",
+    "detailed_content": "## Bảo vệ mạng với STP Toolkit\n\n### 1. PortFast\nMỗi khi một PC khởi động lên, card mạng bật (Link Up), cổng Switch chạy STP sẽ bắt đầu vòng đời: Listening (15s) -> Learning (15s) -> Forwarding. PC phải đợi 30 giây mới nhận được IP từ DHCP, gây lỗi Timeout.\n- Giải pháp: Cấu hình lệnh `spanning-tree portfast` trên cổng cắm PC (Access port). Cổng này sẽ nhảy vọt lên trạng thái **Forwarding ngay lập tức (0s)**.\n\n### 2. BPDU Guard\nNếu nhân viên lén mang một cục Switch mini từ nhà lên công ty, cắm vào cổng đang chạy PortFast (có thể vô tình cắm vòng tạo Loop), hệ thống sẽ sập.\n- Giải pháp: Cấu hình lệnh `spanning-tree bpduguard enable`. \n- Hoạt động: Cổng Access bình thường cắm PC sẽ KHÔNG BAO GIỜ nhận được gói tin BPDU (vì PC không chạy STP). Nếu có BPDU bay vào cổng đó (nghĩa là có Switch lạ cắm vào), BPDU Guard lập tức tắt ngúm cổng đó đi (Trạng thái `err-disable`) để bảo vệ mạng.",
+    "answer_explanation": "Điều tồi tệ là gây ra Loop ngập lụt mạng ngay lập tức (Broadcast Storm). PortFast bỏ qua các bước kiểm tra (Listen/Learn) và chuyển thẳng trạng thái Forwarding. Nếu cổng đó nối sang một Switch khác và vô tình tạo thành vòng tròn, STP sẽ không kịp phản ứng để khóa cổng, dẫn đến nghẽn mạng toàn hệ thống. Do đó, chỉ được phép bật PortFast ở cổng cắm các thiết bị cuối (End-device như PC, Printer)."
+  },
+  {
+    "id": 18,
+    "day": 18,
+    "title": "EtherChannel (LACP & PAgP)",
+    "short_content": "Gộp nhiều cáp vật lý lại thành một đường Link logic băng thông lớn. Nếu gộp 4 sợi 1Gbps, ta có đường ống 4Gbps.",
+    "questions": "LACP và PAgP khác nhau ở điểm nào?",
+    "detailed_content": "## EtherChannel (Port-Channel)\nKhi mạng ngày càng nhiều máy tính, đường nối (Trunk) giữa 2 Switch bị nghẽn (Bottleneck). Nếu bạn cắm thêm 1 sợi dây nữa cho rộng đường, Spanning Tree (STP) sẽ lập tức khóa (Block) sợi dây thứ 2 vì tưởng bạn tạo Loop.\n\nGiải pháp là dùng **EtherChannel**. Công nghệ này đánh lừa STP rằng 2 (hoặc tới 8) sợi dây vật lý thực chất chỉ là 1 giao diện Logic duy nhất (Port-Channel). STP sẽ không khóa cổng, băng thông được cộng dồn, và nếu 1 sợi cáp đứt, lưu lượng tự dồn qua các sợi cáp còn lại (Redundancy).\n\n### Thuật toán cân bằng tải (Load Balancing)\nEtherChannel phân bổ các gói tin lên các dây vật lý dựa trên hàm băm (Hash) của Source/Dest MAC hoặc IP. Trái với suy nghĩ phổ biến, nó không chia nhỏ gói tin (không chia 1 file ra gửi trên 4 dây), mà phân luồng theo phiên (Session). Cùng một cuộc hội thoại (ví dụ PC_A tải file từ Server_B) sẽ luôn đi trên 1 sợi dây vật lý duy nhất để tránh bị sai thứ tự gói tin.",
+    "answer_explanation": "Khác biệt về giao thức thương lượng. \n- **PAgP (Port Aggregation Protocol):** Là giao thức ĐỘC QUYỀN của Cisco. Các chế độ cấu hình là `Desirable` và `Auto`.\n- **LACP (Link Aggregation Control Protocol - IEEE 802.3ad):** Là chuẩn MỞ tiêu chuẩn quốc tế. Có thể dùng để ghép cổng giữa Switch Cisco và Switch HP, Juniper hoặc Server thật. Các chế độ là `Active` và `Passive`. Khuyến cáo luôn dùng LACP."
+  },
+  {
+    "id": 19,
+    "day": 19,
+    "title": "Inter-VLAN Routing (Router-on-a-stick)",
+    "short_content": "VLAN cách ly ở Layer 2. Để các VLAN giao tiếp, phải có thiết bị Layer 3. Kỹ thuật cắm 1 sợi cáp Trunk từ Switch lên Router gọi là Router-on-a-stick.",
+    "questions": "Khi thiết lập Sub-interface trên Router, tại sao phải gõ lệnh encapsulation dot1Q [VLAN_ID] trước lệnh ip address?",
+    "detailed_content": "## Router-on-a-Stick\nVì các VLAN (ví dụ VLAN 10 và VLAN 20) không thể nói chuyện với nhau, ta cần Router định tuyến. Giải pháp truyền thống là cắm 1 cổng của Router vào VLAN 10, cắm cổng thứ 2 vào VLAN 20. Nhưng nếu công ty có 50 VLAN, Router không đủ 50 cổng vật lý.\n\nKỹ thuật Router-on-a-Stick dùng một đường cáp Trunk nối từ Switch lên duy nhất 1 cổng vật lý (VD: GigabitEthernet 0/0) của Router.\n\nTrên Router, ta chia cổng vật lý này thành nhiều cổng ảo (Sub-interface), mỗi cổng ảo phục vụ một VLAN và làm Default Gateway cho VLAN đó.\n\n### Lệnh cấu hình trên Router:\n```text\nRouter(config)# interface GigabitEthernet0/0\nRouter(config-if)# no shutdown\nRouter(config-if)# exit\n\nRouter(config)# interface GigabitEthernet0/0.10   (Tạo cổng ảo cho VLAN 10)\nRouter(config-subif)# encapsulation dot1Q 10\nRouter(config-subif)# ip address 192.168.10.1 255.255.255.0\n```",
+    "answer_explanation": "Vì cổng đó kết nối với đường Trunk. Lệnh `encapsulation dot1Q [VLAN_ID]` báo cho Router biết: \"Cổng ảo này chỉ được phép xử lý các gói tin có nhãn 802.1Q chứa đúng số ID này\". Nếu bạn không nói cho Router biết nó đang phục vụ VLAN nào (không gõ dot1Q), Router sẽ từ chối không cho phép bạn cấu hình địa chỉ IP trên cổng ảo đó."
+  },
+  {
+    "id": 20,
+    "day": 20,
+    "title": "Layer 3 Switch (Multilayer Switch)",
+    "short_content": "Thiết bị lai tích hợp tính năng định tuyến của Router vào chip phần cứng (ASIC) của Switch, cho tốc độ định tuyến Inter-VLAN cực nhanh.",
+    "questions": "SVI (Switch Virtual Interface) là gì?",
+    "detailed_content": "## Định tuyến bằng Switch Layer 3\nRouter-on-a-stick có một nhược điểm: Sợi cáp Trunk nối lên Router dễ bị nghẽn cổ chai (Bottleneck) khi mọi VLAN ồ ạt gửi dữ liệu qua lại.\n\nGiải pháp hiện đại tại tầng Distribution/Core là dùng Switch Layer 3 (VD: Cisco Catalyst 3850). Thiết bị này có cấu hình như Switch bình thường (có hàng chục cổng mạng) nhưng bảng mạch bên trong có con chip định tuyến siêu tốc bằng phần cứng thay vì CPU mềm như Router.\n\n### Cấu hình SVI (Switch Virtual Interface)\nThay vì chia Sub-interface trên Router, trên Switch L3 ta cấu hình thẳng IP vào các giao diện logic ảo đại diện cho từng VLAN.\n```text\nSwitch(config)# ip routing    (Lệnh BẮT BUỘC để bật tính năng định tuyến)\nSwitch(config)# interface vlan 10\nSwitch(config-if)# ip address 192.168.10.1 255.255.255.0\nSwitch(config-if)# no shutdown\n```\nĐịa chỉ IP này chính là Default Gateway cho các máy tính nằm trong VLAN 10.",
+    "answer_explanation": "SVI (Switch Virtual Interface) là một cổng giao diện \"ảo\" trên Switch Layer 3 đại diện cho một VLAN ở khía cạnh định tuyến (Layer 3). Khi bạn tạo interface vlan X và gán IP cho nó, nó đóng vai trò là cửa ngõ (Default Gateway) để các thiết bị trong VLAN đó giao tiếp với các VLAN khác thông qua bảng định tuyến nội bộ của Switch."
+  },
+  {
+    "id": 21,
+    "day": 21,
+    "title": "Bảng định tuyến (Routing Table) hoạt động ra sao?",
+    "short_content": "Router chọn đường đi bằng cách tra cứu IP đích trong bảng định tuyến. Tuyến đường có Administrative Distance (AD) thấp nhất và Metric tốt nhất sẽ chiến thắng.",
+    "questions": "Administrative Distance (AD) của Connected Route và Static Route lần lượt là bao nhiêu?",
+    "detailed_content": "## Bảng định tuyến (Routing Table)\nBảng định tuyến là \"bản đồ\" của Router. Bảng này được xây dựng từ 3 nguồn chính: Directly Connected (kết nối trực tiếp), Static Route (định tuyến tĩnh) và Dynamic Routing Protocol (như OSPF, EIGRP).\n\n### Nguyên tắc chọn đường (Path Selection)\nKhi nhận một gói tin có IP đích là `192.168.10.5`, Router kiểm tra bảng định tuyến:\n1. **Longest Match (Phù hợp dài nhất):** Trùng khớp Subnet Mask dài nhất luôn thắng. `192.168.10.0/24` sẽ thắng `192.0.0.0/8`.\n2. **Administrative Distance (AD):** Nếu nhận cùng một đích từ nhiều nguồn (Ví dụ vừa cấu hình Static vừa chạy OSPF). AD là độ tin cậy. Nguồn nào có AD thấp hơn sẽ đưa vào bảng. AD của Connected=0, Static=1, OSPF=110, RIP=120.\n3. **Metric:** Nếu cùng một giao thức (Ví dụ OSPF chỉ ra 2 đường đi đến đích). Đường nào có Metric (chi phí tính bằng băng thông hoặc hop count) thấp hơn sẽ thắng.",
+    "answer_explanation": "Administrative Distance (AD) của Connected Route (đường kết nối trực tiếp) là 0 (độ tin cậy tuyệt đối nhất). AD của Static Route (đường do admin tự cấu hình tay) là 1. Đây là hai loại tuyến đường ưu tiên cao nhất trong bảng định tuyến, đánh bại các giao thức định tuyến động như OSPF (110)."
+  },
+  {
+    "id": 22,
+    "day": 22,
+    "title": "Cấu hình Static Route và Default Route",
+    "short_content": "Static route là định tuyến tĩnh do admin tự cấu hình thủ công. Default route (tuyến mặc định 0.0.0.0/0) dùng để chuyển gói tin khi không tìm thấy đường đi cụ thể.",
+    "questions": "Lệnh 'ip route 10.0.0.0 255.0.0.0 192.168.1.2' có nghĩa là gì?",
+    "detailed_content": "## Định Tuyến Tĩnh (Static Route)\nSử dụng tốt cho mô hình mạng nhỏ (Hub-and-Spoke) vì không tiêu tốn RAM/CPU của Router.\n\n### Cấu hình Static Route\nCú pháp: `ip route [Destination_Network] [Subnet_Mask] [Next_Hop_IP hoặc Exit_Interface]`\nVí dụ để đi đến mạng LAN chi nhánh `10.0.0.0/8`, Router phải đẩy gói tin qua Router hàng xóm có IP là `192.168.1.2`:\n```text\nRouter(config)# ip route 10.0.0.0 255.0.0.0 192.168.1.2\n```\n\n### Cấu hình Default Route\nKhi mạng của bạn chỉ có duy nhất 1 đường cáp quang ra Internet, không cần (và không thể) cấu hình hàng triệu tuyến đường Internet. Ta dùng tuyến mặc định.\nCú pháp:\n```text\nRouter(config)# ip route 0.0.0.0 0.0.0.0 203.113.1.1\n```\nMọi gói tin gửi ra Internet không tìm thấy đích trong bảng định tuyến sẽ bị ném qua cổng `203.113.1.1` (IP của nhà mạng ISP).",
+    "answer_explanation": "Lệnh này tạo một tuyến đường tĩnh: Để đi tới đích là dải mạng `10.0.0.0` với Subnet Mask `255.0.0.0` (tức 10.0.0.0/8), Router hãy chuyển gói tin đó qua trạm kế tiếp (Next-Hop) có địa chỉ IP là `192.168.1.2`."
+  },
+  {
+    "id": 23,
+    "day": 23,
+    "title": "Floating Static Route",
+    "short_content": "Là một Static Route được cấu hình với AD cao hơn bình thường để làm đường dự phòng bí mật (Backup) khi đường truyền chính bị đứt.",
+    "questions": "Làm thế nào để tạo một đường dự phòng cho OSPF (AD=110) bằng Static Route?",
+    "detailed_content": "## Floating Static Route\nGiả sử công ty có 2 đường cáp: Cáp quang 1Gbps (Chạy OSPF) và cáp đồng ADSL 10Mbps (Chạy Static Route). Bạn muốn bình thường mạng luôn đi cáp quang, chỉ khi cáp quang đứt mới nhảy sang cáp đồng dự phòng.\n\n### Cách hoạt động\nVì Static Route mặc định có AD=1, nó luôn thắng OSPF (AD=110) bất chấp tốc độ cáp đồng rất chậm. Để khắc phục, bạn thay đổi AD của đường cáp đồng tĩnh lên thành 115 (hoặc bất kỳ số nào > 110). Đường này sẽ \"bị chìm\" (Floating) và không xuất hiện trong bảng định tuyến. Khi cáp quang đứt, OSPF biến mất khỏi bảng định tuyến, đường tĩnh (AD=115) sẽ tự động \"nổi\" lên thay thế.\n\n### Cú pháp\n```text\nRouter(config)# ip route 192.168.20.0 255.255.255.0 10.0.0.2 115\n```",
+    "answer_explanation": "Bằng cách cấu hình thêm thông số AD ở cuối câu lệnh Static Route với giá trị lớn hơn 110 (ví dụ 115, 120...). Ví dụ: `ip route 0.0.0.0 0.0.0.0 192.168.1.2 115`. Khi đó đường này sẽ tàng hình đóng vai trò dự phòng và tự kích hoạt khi tuyến OSPF chính bị rớt."
+  },
+  {
+    "id": 24,
+    "day": 24,
+    "title": "Khái niệm OSPF (Open Shortest Path First)",
+    "short_content": "OSPF là giao thức định tuyến động Link-State (Trạng thái liên kết). Dùng thuật toán Dijkstra để vẽ toàn bộ sơ đồ mạng và tìm đường đi ngắn nhất dựa trên băng thông.",
+    "questions": "OSPF sử dụng tham số nào làm Metric để chọn đường tốt nhất?",
+    "detailed_content": "## OSPF (Open Shortest Path First)\nOSPF là chuẩn mở, cực kỳ phổ biến trong môi trường doanh nghiệp quy mô lớn.\n\n### Phân loại Link-State\nThay vì nghe theo lời Router hàng xóm như RIP (Distance Vector), Router chạy OSPF trao đổi Link-State Advertisement (LSA) cho nhau. Qua đó, MỌI Router trong mạng đều xây dựng một bản đồ giống hệt nhau (Topology Database - LSDB) về toàn bộ hệ thống cáp và tốc độ mạng.\n\nSau đó, mỗi Router tự chạy thuật toán Dijkstra để tính đường đi ngắn nhất từ nó đến mọi đích.\n\n### Cơ chế Thiết lập láng giềng (Neighbor)\nCác Router phát bản tin `Hello` (mỗi 10s) tới địa chỉ Multicast `224.0.0.5` để tìm kiếm hàng xóm. Chúng phải cùng thuộc một Area, cùng thông số Hello/Dead timer để làm bạn với nhau.",
+    "answer_explanation": "OSPF dùng `Cost` (Chi phí) làm tham số Metric. Cost được tính toán tự động dựa trên Băng thông (Bandwidth) của đường truyền: Cost = (10^8) / Bandwidth. Đường truyền cáp quang băng thông cao sẽ có Cost thấp, Router luôn ưu tiên chọn tuyến đường có tổng Cost thấp nhất."
+  },
+  {
+    "id": 25,
+    "day": 25,
+    "title": "Cấu hình OSPF Cơ Bản (Single-Area)",
+    "short_content": "Sử dụng lệnh 'router ospf [Process ID]' và lệnh 'network' kết hợp với Wildcard Mask để kích hoạt OSPF trên các cổng mạng.",
+    "questions": "Wildcard Mask của Subnet 255.255.255.0 là bao nhiêu?",
+    "detailed_content": "## Cấu hình OSPF Single-Area\nTrong mô hình OSPF, Area 0 là vùng trung tâm (Backbone). Bài này thực hành cấu hình toàn bộ Router trong Area 0.\n\n### Wildcard Mask\nTrái ngược với Subnet Mask (1 chỉ định mạng cố định, 0 chỉ định Host tùy ý). Wildcard Mask thì 0 nghĩa là Khớp tuyệt đối (Match), 255 nghĩa là Tùy ý (Ignore). \nVD: Mạng `192.168.1.0 255.255.255.0` tương ứng Wildcard mask `0.0.0.255`.\n\n### Các lệnh cấu hình\n```text\nRouter(config)# router ospf 1          (Process ID là 1, chỉ có ý nghĩa nội bộ cục bộ)\nRouter(config-router)# router-id 1.1.1.1 (Định danh tên cho Router, định dạng IP)\nRouter(config-router)# network 192.168.1.0 0.0.0.255 area 0\nRouter(config-router)# network 10.0.0.0 0.255.255.255 area 0\n```\n### Kiểm tra\n- `show ip ospf neighbor`: Xem danh sách hàng xóm OSPF.\n- `show ip route ospf`: Xem các tuyến đường do OSPF học được (có ký hiệu chữ 'O').",
+    "answer_explanation": "Wildcard Mask của `255.255.255.0` là `0.0.0.255`. Bạn có thể tính nhanh Wildcard mask bằng cách lấy số `255.255.255.255` trừ đi Subnet Mask."
+  },
+  {
+    "id": 26,
+    "day": 26,
+    "title": "First Hop Redundancy Protocol (HSRP)",
+    "short_content": "HSRP (của Cisco) nhóm 2 Router vật lý lại thành 1 Router Ảo. Giúp hệ thống không bị rớt mạng khi 1 Router bị hỏng.",
+    "questions": "Gateway mà các máy PC trỏ vào là IP của Router chính, Router phụ, hay IP Ảo (Virtual IP)?",
+    "detailed_content": "## First Hop Redundancy Protocol (FHRP)\nNếu phòng Kế toán có 100 máy PC, tất cả cấu hình Default Gateway trỏ về IP của con Router A. Nếu con Router A bị cháy nguồn, 100 máy rớt mạng hoàn toàn mặc dù bên cạnh có con Router B đang nhàn rỗi.\n\n### HSRP (Hot Standby Router Protocol)\nGiải pháp của Cisco: Gộp Router A và Router B lại để tạo ra một **Router Ảo (Virtual Router)**.\n- Router Ảo có IP riêng (Virtual IP) và MAC ảo riêng.\n- Router A được bầu làm **Active** (Chịu trách nhiệm chuyển dữ liệu chính).\n- Router B làm **Standby** (Chờ đợi, im lặng nghe ngóng).\n\nNếu Router A chết, Router B tự động giành lấy Virtual IP và Virtual MAC. Các máy tính không hề hay biết sự thay đổi này và luồng mạng tiếp tục chạy mượt mà trong vài giây.\n\n### Cấu hình HSRP\n```text\nRouterA(config-if)# standby 1 ip 192.168.1.254 (IP ảo)\nRouterA(config-if)# standby 1 priority 110     (Ép A làm Active vì Priority > 100 mặc định)\nRouterA(config-if)# standby 1 preempt          (Cho phép A lấy lại chức Active khi nó sống lại)\n```",
+    "answer_explanation": "Các máy PC BẮT BUỘC phải trỏ Default Gateway vào địa chỉ Virtual IP (IP Ảo). Nếu trỏ vào IP vật lý của Router chính, khi Router chính chết máy sẽ rớt mạng do máy PC không tự động nhảy sang IP của Router phụ."
+  },
+  {
+    "id": 27,
+    "day": 27,
+    "title": "Access Control List (ACL) Cơ Bản",
+    "short_content": "ACL là danh sách kiểm soát truy cập, hoạt động như một bức tường lửa (Firewall) thô sơ trên Router để Cho phép (Permit) hoặc Chặn (Deny) các luồng gói tin.",
+    "questions": "Quy tắc (Rule) cuối cùng ẩn bên dưới mọi ACL là gì?",
+    "detailed_content": "## Access Control List (ACL)\nACL được thiết lập trên Router để lọc dữ liệu đi qua nó dựa trên luật.\n\n### Đặc tính của ACL\n1. ACL là danh sách từ trên xuống dưới. Packet đi vào sẽ duyệt qua từng dòng một.\n2. **Match là Dừng:** Nếu Packet phù hợp với dòng số 1 (ví dụ Bị chặn), Router chặn luôn và không cần đọc các dòng bên dưới.\n3. **Implicit Deny All:** Ẩn ở cuối mọi danh sách ACL luôn có một lệnh \"Chặn tất cả\". Nếu gói tin đọc hết danh sách mà không khớp với dòng nào, nó sẽ bị tiêu hủy.\n\n### Standard ACL (Đánh số từ 1 - 99)\n- **Tính năng:** CHỈ CÓ THỂ lọc dựa trên Địa chỉ IP Nguồn (Source IP). Nó không quan tâm đích đến là ai hay dùng giao thức gì.\n- **Nguyên tắc đặt:** Đặt ở Router/Interface CÀNG GẦN ĐÍCH CÀNG TỐT.\n\n```text\nRouter(config)# access-list 10 deny host 192.168.1.15   (Chặn máy 1.15)\nRouter(config)# access-list 10 permit any               (Cho phép tất cả còn lại)\nRouter(config)# interface GigabitEthernet0/1\nRouter(config-if)# ip access-group 10 out               (Áp dụng vào cổng hướng ra ngoài)\n```",
+    "answer_explanation": "Đó là lệnh ẩn \"Implicit Deny Any\" (Ngầm định chặn tất cả). Điều này có nghĩa là nếu bạn viết một ACL chỉ chứa các dòng 'deny', thì tất cả mọi thứ đi qua sẽ bị chặn hết vì không có gói tin nào lọt qua được dòng cuối cùng. Do đó một ACL hữu ích luôn phải có ít nhất một lệnh 'permit'."
+  },
+  {
+    "id": 28,
+    "day": 28,
+    "title": "Extended ACL (ACL Mở Rộng)",
+    "short_content": "Mạnh mẽ hơn Standard ACL. Lọc được dựa trên IP nguồn, IP đích, giao thức (TCP, UDP, ICMP) và cả số Port cụ thể (80, 443).",
+    "questions": "Nên áp dụng Extended ACL ở vị trí nào trong mạng (Gần nguồn hay Gần đích)?",
+    "detailed_content": "## Extended ACL (Đánh số 100 - 199)\nNếu bạn chỉ muốn máy Kế toán KHÔNG vào được WEB của máy chủ nội bộ, nhưng VẪN ping được máy chủ, bạn phải dùng Extended ACL để chặn đích xác port 80/443.\n\n### Cấu hình Extended ACL\nCú pháp: `access-list [ID] [permit/deny] [protocol] [Source IP] [Source Wildcard] [Dest IP] [Dest Wildcard] eq [Port]`\n\nVí dụ chặn PC 192.168.10.5 truy cập Web HTTP (Port 80) vào Server 10.0.0.1:\n```text\nRouter(config)# access-list 101 deny tcp host 192.168.10.5 host 10.0.0.1 eq 80\nRouter(config)# access-list 101 permit ip any any\nRouter(config)# interface GigabitEthernet0/0\nRouter(config-if)# ip access-group 101 in\n```\n\n### Named ACL\nĐể dễ quản lý thay vì dùng số, bạn có thể đặt tên: `ip access-list extended BLOCK_WEB`.",
+    "answer_explanation": "Extended ACL nên được đặt ở vị trí CÀNG GẦN NGUỒN CÀNG TỐT (As close to the Source as possible). Vì nó kiểm tra đích đến rất chi tiết, nếu gói tin phạm quy, ta nên chặn và vứt bỏ nó ngay từ cửa ngõ mạng nguồn để tiết kiệm tối đa băng thông đường truyền, thay vì để nó đi chặng đường dài đến gần đích rồi mới chặn."
+  },
+  {
+    "id": 29,
+    "day": 29,
+    "title": "Dịch vụ NAT (Network Address Translation)",
+    "short_content": "Dịch địa chỉ IP Private thành IP Public để truy cập Internet, nhằm bảo mật và giải quyết vấn đề cạn kiệt dải địa chỉ IPv4.",
+    "questions": "NAT tĩnh (Static NAT) có giúp tiết kiệm địa chỉ IP Public không?",
+    "detailed_content": "## NAT (Network Address Translation)\nCác dải IP Private (như `192.168.1.0/24`) được dùng miễn phí trong LAN nội bộ, nhưng không thể dùng để giao tiếp trên Internet. Router phải dịch nó thành một IP Public (nhà mạng cấp) khi gói tin đi ra.\n\n### 3 Loại NAT\n1. **Static NAT (NAT Tĩnh):** Ánh xạ tỷ lệ 1-1. Dành cho Web Server công ty muốn công bố ra Internet. Một Server Private tốn đúng 1 IP Public thật.\n2. **Dynamic NAT (NAT Động):** Công ty thuê 1 pool gồm 5 IP Public. Nếu có 100 nhân viên, ai ra Internet trước sẽ mượn 1 IP Public để xài, trả lại khi không xài. Tối đa chỉ 5 người ra net cùng lúc.\n3. **PAT (Port Address Translation / NAT Overload):** Phổ biến nhất (chính là router wifi ở nhà bạn). Hàng trăm IP Private cùng dịch ra dùng CHUNG DUY NHẤT 1 IP Public. Router phân biệt các phiên bằng chỉ số Port. \n\n### Cấu hình PAT Overload cơ bản\n```text\nRouter(config)# interface Gi0/1\nRouter(config-if)# ip nat inside       (Cổng nối LAN)\nRouter(config)# interface Gi0/0\nRouter(config-if)# ip nat outside      (Cổng nối Internet)\nRouter(config)# access-list 1 permit 192.168.1.0 0.0.0.255\nRouter(config)# ip nat inside source list 1 interface Gi0/0 overload\n```",
+    "answer_explanation": "KHÔNG. Static NAT yêu cầu ánh xạ 1-1, nghĩa là một IP Private bên trong BẮT BUỘC phải dùng 1 IP Public bên ngoài. Loại NAT duy nhất giúp tiết kiệm mạnh mẽ IP Public là PAT (NAT Overload)."
+  },
+  {
+    "id": 30,
+    "day": 30,
+    "title": "Dịch vụ DHCP (Dynamic Host Configuration Protocol)",
+    "short_content": "DHCP tự động cấp phát IP, Subnet Mask, Gateway, DNS cho máy trạm (PC) để quản trị viên không phải gán tay hàng trăm máy.",
+    "questions": "DHCP hoạt động ở Lớp (Layer) nào của mô hình OSI và dùng Broadcast hay Unicast?",
+    "detailed_content": "## Giao thức DHCP\nBạn cắm dây LAN hoặc bắt Wifi, điện thoại lập tức có mạng mà không cần cài đặt. Đó là nhờ DHCP.\n\n### Chu trình DORA\nĐể xin IP, máy PC và DHCP Server trải qua 4 bước trao đổi:\n1. **D - Discover (Broadcast):** PC thét lên \"Có ai là DHCP Server không, cho tôi xin IP!\".\n2. **O - Offer (Unicast/Broadcast):** DHCP Server nghe thấy, đề xuất \"Tôi có IP 192.168.1.50 này, bạn lấy không?\".\n3. **R - Request (Broadcast):** PC báo cáo toàn mạng \"Tôi đồng ý lấy IP của Server này\". (Phải là Broadcast để các Server khác biết mà rút lại đề xuất).\n4. **A - Acknowledge (Unicast):** Server chốt đơn, gửi các thông tin chốt.\n\n### Cấu hình DHCP Server trên Router Cisco\n```text\nRouter(config)# ip dhcp excluded-address 192.168.1.1 192.168.1.10   (Loại trừ IP cho Server/Gateway)\nRouter(config)# ip dhcp pool LAN_KT\nRouter(dhcp-config)# network 192.168.1.0 255.255.255.0\nRouter(dhcp-config)# default-router 192.168.1.1\nRouter(dhcp-config)# dns-server 8.8.8.8\n```",
+    "answer_explanation": "DHCP hoạt động ở Lớp 7 (Application Layer). Mặc dù nó cấp phát IP ở Lớp 3, nhưng bản thân DHCP là một ứng dụng phần mềm dùng giao thức UDP port 67/68 ở Lớp 4. Quá trình ban đầu xin IP (bước Discover) BẮT BUỘC phải truyền bằng Broadcast."
+  },
+  {
+    "id": 31,
+    "day": 31,
+    "title": "Bảo mật mạng (Security): DHCP Snooping",
+    "short_content": "Tính năng Layer 2 chống lại các DHCP Server giả mạo (Rogue DHCP) được cắm trái phép vào mạng LAN.",
+    "questions": "Chức năng của cổng 'Trusted' trong DHCP Snooping là gì?",
+    "detailed_content": "## DHCP Snooping\n### Nguy cơ tấn công Rogue DHCP\nMột hacker nội bộ cắm cục Wifi cá nhân vào mạng văn phòng và vô tình nó bật DHCP Server. PC kế bên xin IP, và không may nó nhận IP từ cục Wifi của hacker. Trọng tâm: PC bị cấp sai Default Gateway trỏ thẳng vào máy hacker. Hệ quả: Hacker nghe trộm toàn bộ dữ liệu máy bạn (Man-in-the-Middle).\n\n### Giải pháp DHCP Snooping\nSwitch sẽ xây dựng \"Lòng tin\". Nó chia tất cả các cổng thành 2 loại:\n1. **Untrusted Port (Mặc định):** Không đáng tin. Cổng cắm PC.\n2. **Trusted Port (Cấu hình thủ công):** Cổng thực sự cắm DHCP Server xịn của công ty.\n\nHoạt động: Nếu một bản tin `DHCP Offer` (Tín hiệu cấp IP) bay từ một cổng `Untrusted` vào Switch, Switch kết luận đây là Server giả mạo. Nó lập tức Khóa cổng (err-disable) hoặc Vứt bỏ gói tin ngay lập tức.\n\n### Cấu hình\n```text\nSwitch(config)# ip dhcp snooping\nSwitch(config)# ip dhcp snooping vlan 10\nSwitch(config)# interface FastEthernet0/1 (Cổng cắm Server xịn)\nSwitch(config-if)# ip dhcp snooping trust\n```",
+    "answer_explanation": "Cổng 'Trusted' là cổng duy nhất mà Switch cho phép các bản tin phản hồi của DHCP Server (như DHCP Offer, DHCP Ack) đi qua. Các cổng còn lại (Untrusted) sẽ bị chặn ngay nếu chúng phát ra các bản tin của DHCP Server."
+  },
+  {
+    "id": 32,
+    "day": 32,
+    "title": "Bảo mật Port Security và DAI",
+    "short_content": "Port Security giới hạn số thiết bị được phép cắm vào một cổng mạng. DAI chống tấn công ngộ độc bộ nhớ ARP (ARP Spoofing).",
+    "questions": "Chế độ 'Restrict' của Port Security khác gì chế độ 'Shutdown'?",
+    "detailed_content": "## Security Fundamentals\n### 1. Port Security\nNhân viên rút cáp LAN từ máy bàn để cắm vào Laptop riêng tải game? Tính năng này sẽ chặn việc đó. Port Security ghi nhớ địa chỉ MAC của máy bàn hợp lệ. Nếu MAC lạ cắm vào, cổng sẽ tự động khóa lại.\n\n```text\nSwitch(config-if)# switchport mode access\nSwitch(config-if)# switchport port-security\nSwitch(config-if)# switchport port-security maximum 1\nSwitch(config-if)# switchport port-security mac-address sticky  (Tự học MAC máy tính đầu tiên cắm vào)\n```\n\n### 2. Dynamic ARP Inspection (DAI)\nHacker gửi bản tin ARP Reply giả mạo để đầu độc bảng ARP của máy nạn nhân, khiến nạn nhân nghĩ máy hacker là Default Gateway.\nDAI trên Switch sẽ kiểm tra bản tin ARP bằng cách đối chiếu với CSDL của DHCP Snooping. Nếu IP và MAC của gói tin ARP giả không khớp với bảng ghi nhớ lúc cấp DHCP ban đầu, Switch sẽ vứt bỏ gói tin đó.",
+    "answer_explanation": "Khi bị vi phạm bảo mật (cắm sai MAC), chế độ `Shutdown` (Mặc định) sẽ tắt ngúm (disable) hoàn toàn cổng mạng đó. Trong khi đó, chế độ `Restrict` vẫn để cổng ở trạng thái bật (Up), nó chỉ vứt bỏ các gói tin của MAC giả mạo, cho phép MAC đúng (nếu cắm qua Hub) tiếp tục hoạt động, đồng thời gửi log cảnh báo cho quản trị viên."
+  },
+  {
+    "id": 33,
+    "day": 33,
+    "title": "IPv6 Cơ bản: Tại sao phải nâng cấp?",
+    "short_content": "IPv4 với 4.3 tỷ IP đã cạn kiệt. IPv6 sử dụng 128-bit (chứa được 340 nghìn tỷ tỷ tỷ địa chỉ), không cần NAT, tự động cấp IP và hỗ trợ bảo mật IPsec sẵn.",
+    "questions": "IPv6 có các luồng Broadcast (Quảng bá) giống IPv4 không?",
+    "detailed_content": "## Tổng quan IPv6\nĐịa chỉ IPv6 dài 128 bit, được viết dưới dạng hệ thập lục phân (Hex), mỗi phần (hextet) cách nhau bằng dấu hai chấm `:`. Ví dụ: `2001:0DB8:0000:0000:0008:0800:200C:417A`.\n\n### Luật rút gọn IPv6:\n1. Bỏ số 0 ở đầu một nhóm: `0DB8` thành `DB8`, `0008` thành `8`.\n2. Thay thế MỘT chuỗi các nhóm số 0 liên tiếp bằng dấu `::` (Chỉ dùng dấu `::` DUY NHẤT 1 lần trong cả địa chỉ).  \n-> Địa chỉ rút gọn: `2001:DB8::8:800:200C:417A`.\n\n### Cấu trúc IPv6 Network\nThường được chia theo prefix `/64`. Nghĩa là 64 bit đầu chỉ mạng (Network), 64 bit sau chỉ thiết bị (Interface ID).",
+    "answer_explanation": "KHÔNG. IPv6 đã KHAI TỬ hoàn toàn khái niệm Broadcast (từng gây ra rất nhiều rắc rối và Broadcast Storm trong IPv4). Thay vào đó, IPv6 sử dụng một phiên bản cải tiến của Multicast (nhóm đa phương) và giới thiệu luồng Anycast."
+  },
+  {
+    "id": 34,
+    "day": 34,
+    "title": "Các loại địa chỉ IPv6",
+    "short_content": "Có 3 loại chính: Global Unicast (IP Public), Link-Local (Chỉ chạy trong LAN), Unique Local (IP Private).",
+    "questions": "Địa chỉ Link-Local luôn bắt đầu bằng chuỗi ký tự nào?",
+    "detailed_content": "## Phân loại địa chỉ IPv6\nKhông giống IPv4, một card mạng IPv6 thường có NHIỀU địa chỉ IP hoạt động song song cùng lúc.\n\n1. **Global Unicast Address (GUA):** Tương đương IP Public của IPv4. Dùng để ra Internet. Bắt đầu bằng `2000::/3`.\n2. **Link-Local Address (LLA):** Cực kỳ quan trọng. Dùng giao tiếp nội bộ trong CÙNG 1 mạng LAN (không bao giờ vượt qua Router). Bắt đầu bằng `FE80::/10`. Mọi thiết bị bật IPv6 đều tự động tạo ra một LLA kể cả khi không có mạng.\n3. **Unique Local Address (ULA):** Tương đương IP Private của IPv4 (Dải 192.168.x.x). Bắt đầu bằng `FC00::/7` hoặc `FD00::/8`.\n4. **Loopback Address:** `::1` tương đương `127.0.0.1`.\n5. **Unspecified Address:** `::` tương đương `0.0.0.0`.",
+    "answer_explanation": "Địa chỉ Link-Local trong IPv6 luôn bắt đầu bằng khối `FE80`. Địa chỉ này vô cùng quan trọng, các giao thức định tuyến động như OSPFv3 thực chất trao đổi dữ liệu định tuyến qua mạng LAN thông qua địa chỉ FE80 này chứ không dùng IP GUA."
+  },
+  {
+    "id": 35,
+    "day": 35,
+    "title": "SLAAC (Stateless Address Autoconfiguration)",
+    "short_content": "Kỹ thuật giúp PC tự tạo ra một IP IPv6 hợp lệ mà không cần sự trợ giúp của DHCP Server. Nhờ vào bản tin Router Advertisement (RA).",
+    "questions": "PC tự tạo ra 64-bit đuôi của IPv6 (Interface ID) bằng thuật toán nào?",
+    "detailed_content": "## Tự động cấu hình IP bằng SLAAC\nĐiểm tuyệt vời của IPv6 là tính năng Plug-and-Play. Khi cắm mạng, máy tính tự có mạng Internet mà không cần IT cài DHCP Server.\n\n### Chu trình hoạt động\n1. PC sinh ra địa chỉ Link-Local (`FE80::...`) và gửi gói tin **Router Solicitation (RS)**: \"Có ai là Router không, cho tôi xin thông số Mạng!\".\n2. Router nhận được, gửi gói tin **Router Advertisement (RA)** báo lại: \"Mạng LAN này thuộc dải `2001:DB8:1::/64`. Default Gateway của bạn chính là địa chỉ FE80 của tôi\".\n3. PC nhận được `2001:DB8:1::/64`. Nó tự sinh ra 64-bit đuôi ngẫu nhiên (hoặc bằng thuật toán) ghép vào 64-bit đầu. Vậy là xong quá trình nhận IP Public.\n4. PC chạy tiến trình **DAD (Duplicate Address Detection)** để đảm bảo IP nó vừa tự chế ra không trùng với ai.",
+    "answer_explanation": "Theo chuẩn cũ, PC sử dụng thuật toán EUI-64. Nó lấy địa chỉ MAC vật lý của máy tính (dài 48-bit), chẻ làm đôi, nhét `FF:FE` vào giữa để biến thành độ dài 64-bit, rồi lật bit số 7. Tuy nhiên, vì điều này làm lộ địa chỉ MAC phần cứng lên Internet, các hệ điều hành hiện đại (Windows, iOS, Linux) đều tự sinh ra một số 64-bit hoàn toàn ngẫu nhiên để bảo mật quyền riêng tư."
+  },
+  {
+    "id": 36,
+    "day": 36,
+    "title": "Cấu trúc mạng doanh nghiệp (Network Architecture)",
+    "short_content": "Mô hình 3 lớp kinh điển của Cisco: Core, Distribution, Access, giúp mạng dễ dàng mở rộng và dự phòng.",
+    "questions": "Lớp nào kết nối trực tiếp với máy tính của người dùng?",
+    "detailed_content": "## Mô hình phân cấp 3 lớp (3-Tier Hierarchical Model)\nNếu cắm Switch hỗn loạn, khi mất mạng bạn sẽ không biết lỗi ở đâu. Cisco thiết kế ra mô hình chuẩn:\n\n1. **Lớp Core (Lõi mạng):** Chức năng duy nhất là CHUYỂN MẠCH CỰC NHANH. Đây là trái tim của mạng. Không áp dụng cấu hình phức tạp (như ACL, QoS) tại đây để tránh làm chậm xử lý.\n2. **Lớp Distribution (Phân phối):** Đầu não điều khiển. Kết nối lớp Access lên Core. Nơi thực hiện cấu hình Routing (Layer 3 Switch), Router-on-a-stick, lọc gói tin bằng ACLs, tính toán đường đi.\n3. **Lớp Access (Truy cập):** Kết nối trực tiếp máy tính, điện thoại, máy in (End Devices). Áp dụng các tính năng bảo mật Port Security, cấp nguồn PoE (cho điện thoại IP/Wifi). \n\n*Lưu ý:* Với công ty nhỏ, lớp Core và Distribution có thể gộp chung thành một thiết bị (gọi là Mô hình mạng Collapsed Core - 2 Lớp).",
+    "answer_explanation": "Lớp Access (Lớp truy cập). Đây là rìa của mạng lưới, chịu trách nhiệm cung cấp các cổng LAN vật lý hoặc điểm truy cập Wifi để người dùng kết nối thiết bị cá nhân vào hệ thống mạng công ty."
+  },
+  {
+    "id": 37,
+    "day": 37,
+    "title": "Kiến trúc Spine-Leaf (Trung tâm dữ liệu)",
+    "short_content": "Mô hình mạng hiện đại thay thế mô hình 3 lớp truyền thống tại các Datacenter, giải quyết vấn đề nghẽn cổ chai của cáp kết nối (East-West traffic).",
+    "questions": "Trong cấu trúc Spine-Leaf, hai con Switch Spine có được nối cáp trực tiếp với nhau không?",
+    "detailed_content": "## Cấu trúc Spine-Leaf Datacenter\nMô hình 3 lớp (Core-Distribution-Access) rất tốt cho mạng văn phòng (Campus). Nhưng trong Datacenter, các máy Server khổng lồ nói chuyện với nhau liên tục (Lưu lượng East-West - Ngang). STP ở mô hình cũ sẽ khóa cáp gây lãng phí.\n\n### Đặc tính mô hình Spine-Leaf:\n- **Spine Layer (Lõi):** Đóng vai trò như xương sống. Mọi Spine switch nối với MỌI Leaf switch.\n- **Leaf Layer (Lá):** Nối xuống Server. \n\n- **Không có kết nối ngang:** Spine KHÔNG BAO GIỜ nối trực tiếp Spine. Leaf KHÔNG BAO GIỜ nối trực tiếp Leaf.\n- **Khoảng cách công bằng:** Để một Server ở Leaf A nói chuyện với Server ở Leaf B, gói tin LUÔN đi qua đúng 1 nhịp (hop) Spine. Độ trễ (Latency) luôn bằng nhau cho mọi kết nối.\n- Không dùng Spanning Tree Protocol (STP), chạy định tuyến L3 cho toàn mạng để tận dụng 100% băng thông.",
+    "answer_explanation": "KHÔNG. Đặc điểm cốt lõi của Spine-Leaf là không bao giờ có liên kết ngang (inter-switch link) cùng tầng. Spine chỉ được nối thẳng xuống Leaf, và Leaf chỉ được nối thẳng lên Spine."
+  },
+  {
+    "id": 38,
+    "day": 38,
+    "title": "Mạng không dây (WLAN) và WLC",
+    "short_content": "WLAN thay thế cáp đồng bằng sóng vô tuyến. Thiết bị điều khiển (WLC - Wireless LAN Controller) giúp quản lý tập trung hàng trăm bộ phát wifi (AP).",
+    "questions": "Autonomous AP khác gì với Lightweight AP (LAP)?",
+    "detailed_content": "## Mạng không dây tập trung (WLAN)\nNếu công ty bạn có 1 cục Wifi, cấu hình bằng tay cực kỳ dễ. Nhưng nếu tòa nhà 20 tầng cần 200 cục Wifi, bạn không thể cấu hình lẻ tẻ từng cục, và khi đi bộ từ tầng 1 lên tầng 2 wifi sẽ bị rớt do không hỗ trợ Roaming mượt mà.\n\n### Kiến trúc Split MAC (Cisco WLC)\nCisco chia não bộ Wifi ra làm 2:\n1. **WLC (Controller - Bộ não điều khiển):** Cấu hình mọi tham số mạng, bảo mật, xác thực 802.1x, quản lý sóng kênh.\n2. **Lightweight AP (LAP - Cục phát):** Mất đi não bộ. Chỉ làm nhiệm vụ đơn giản là mã hóa tín hiệu sóng vô tuyến và ném dữ liệu về WLC thông qua đường ống CAPWAP tunnel.\n\nKhi bạn cắm một LAP mới mua vào mạng, nó tự tìm WLC, tải cấu hình về và phát sóng trong vài phút.",
+    "answer_explanation": "Autonomous AP (Wifi độc lập) là cục wifi ở nhà bạn, có đầy đủ não bộ, có giao diện web để cấu hình SSID/Password riêng biệt. Lightweight AP (LAP) là cục wifi \"ngu\", không tự hoạt động được, bắt buộc phải có WLC điều khiển và nạp cấu hình thông qua đường ống CAPWAP thì nó mới phát được sóng."
+  },
+  {
+    "id": 39,
+    "day": 39,
+    "title": "Bảo mật WLAN: WPA2, WPA3",
+    "short_content": "Bảo mật mạng Wifi bằng các chuẩn mã hóa để chống nghe lén và bẻ khóa. WEP và WPA đã lỗi thời, hiện chuẩn tối thiểu phải là WPA2.",
+    "questions": "Chế độ Personal (PSK) và Enterprise (802.1X) trong WPA2 khác nhau như thế nào?",
+    "detailed_content": "## Bảo mật mạng Wifi\nMạng dây an toàn vì cáp cắm trong tường. Mạng wifi truyền trên không trung, bất kỳ ai rà sóng đều nghe được toàn bộ gói tin.\n\n### Các chuẩn bảo mật\n- **WEP / WPA1:** Quá cũ, có thể bẻ khóa trong 5 phút.\n- **WPA2:** Cực kỳ an toàn, sử dụng thuật toán mã hóa mạnh mẽ AES/CCMP. Đủ tiêu chuẩn cho doanh nghiệp.\n- **WPA3:** Chuẩn mới nhất. Giải quyết được điểm yếu của WPA2 là chống được phương pháp tấn công mò mật khẩu từ điển (Offline Dictionary Attack) bằng quy trình bắt tay SAE (Simultaneous Authentication of Equals).\n\n### Tấn công mạng không dây\n- **Rogue AP:** Cục phát wifi giả mạo giống tên SSID công ty để dụ user kết nối.\n- **Evil Twin:** Một loại Rogue AP tinh vi, sao chép cả MAC address của AP công ty.",
+    "answer_explanation": "Chế độ Personal (Pre-Shared Key - PSK) dùng CHUNG 1 mật khẩu (password) duy nhất cho toàn bộ nhân viên. Enterprise (802.1X) không dùng chung pass, mỗi nhân viên phải nhập Tên Đăng Nhập (Username) và Mật khẩu (Password) cá nhân của riêng họ, hệ thống sẽ xác thực qua một máy chủ gọi là RADIUS Server, cung cấp mức độ bảo mật cao nhất."
+  },
+  {
+    "id": 40,
+    "day": 40,
+    "title": "VPN Cơ bản (IPsec và SSL/TLS)",
+    "short_content": "Virtual Private Network (VPN) mã hóa dữ liệu tạo thành một 'đường hầm' an toàn đi xuyên qua môi trường nguy hiểm Internet.",
+    "questions": "Site-to-Site VPN thường sử dụng giao thức nào?",
+    "detailed_content": "## Công nghệ VPN (Mạng riêng ảo)\nCông ty ở HCM muốn kết nối vào máy chủ nội bộ ở Hà Nội. Kéo cáp riêng (Leased Line) tốn hàng trăm triệu/tháng. VPN giải quyết bằng cách dùng chính Internet giá rẻ, nhưng bọc gói tin trong một vỏ bọc mã hóa.\n\n### Hai mô hình VPN chính:\n1. **Site-to-Site VPN:** Kết nối 2 văn phòng lại với nhau (Router nối Router). Toàn bộ user ở 2 bên không cần cài phần mềm, các Router tự động bọc mã hóa (thường dùng IPsec).\n2. **Remote Access VPN (Client-to-Site):** Dành cho nhân viên Work From Home (Làm việc tại nhà). Nhân viên cài phần mềm (Cisco AnyConnect) trên Laptop. Kết nối thường mã hóa qua chuẩn SSL/TLS (giống khóa bảo mật xanh HTTPs của trang web).\n\n### Bộ giao thức IPsec (IP Security)\n- **Confidentiality:** Mã hóa (AES) để chống xem trộm.\n- **Integrity:** Băm (SHA-256) để chống sửa lén dữ liệu.\n- **Authentication:** Xác thực nhau bằng chữ ký số hoặc Mật khẩu chung (PSK).",
+    "answer_explanation": "Site-to-Site VPN trong môi trường doanh nghiệp thường sử dụng giao thức IPsec (IP Security) vì nó hoạt động rất tốt ở tầng Network (Layer 3), hỗ trợ mã hóa mạnh mẽ và cấu hình đồng bộ giữa hai trụ sở."
+  },
+  {
+    "id": 41,
+    "day": 41,
+    "title": "Chất lượng dịch vụ (QoS)",
+    "short_content": "QoS giúp quản lý tắc nghẽn (Congestion) bằng cách ưu tiên các luồng dữ liệu quan trọng như Voice (cuộc gọi) lên trước dữ liệu kém quan trọng (Tải file).",
+    "questions": "Lưu lượng Voice (Thoại) rất nhạy cảm với 3 yếu tố nào của mạng?",
+    "detailed_content": "## Quality of Service (QoS)\nKhi đường truyền công ty bị đầy (100%), Router buộc phải xếp hàng các gói tin, sau đó vứt bỏ (Drop) bớt gói tin vì đầy bộ nhớ. Nếu gọi điện thoại (Voice) bị Drop, âm thanh sẽ đứt quãng.\n\n### Cơ chế hoạt động của QoS\n1. **Classification (Phân loại) & Marking (Đánh dấu):** Nhận diện gói tin nào là Thoại, gói nào là Web, rồi gắn một con tem (ví dụ chuẩn DSCP EF cho Voice).\n2. **Queuing (Hàng đợi ưu tiên):** Khi đường mạng bị đầy, cấu hình LLQ (Low Latency Queuing) yêu cầu Router xử lý gửi gói tin có tem Voice đi TRƯỚC, bất kể gói Web đã xếp hàng từ bao giờ.\n3. **Shaping & Policing:** Giới hạn tốc độ băng thông. Policing phạt cực gắt (vượt quá tốc độ là cắt bỏ luồng). Shaping phạt nhẹ nhàng (vượt quá tốc độ thì đưa vào hàng đợi xả từ từ).",
+    "answer_explanation": "Lưu lượng Thoại (Voice/Video Call) cực kỳ nhạy cảm với: \n1. **Bandwidth:** Phải đủ băng thông tối thiểu.\n2. **Delay (Độ trễ):** Thời gian gói tin đi 1 chiều không quá 150ms.\n3. **Jitter:** Sự chênh lệch độ trễ giữa các gói tin. (vd gói 1 mất 10ms, gói 2 mất 200ms -> tiếng nói bị méo mó).\n4. **Packet Loss:** Không được rớt quá 1% số lượng gói tin."
+  },
+  {
+    "id": 42,
+    "day": 42,
+    "title": "Cloud Computing (Điện toán đám mây)",
+    "short_content": "Dịch chuyển cơ sở hạ tầng mạng và máy chủ từ phòng thiết bị của doanh nghiệp (On-Premises) lên hệ thống máy chủ thuê ngoài của các ông lớn (AWS, Azure, Google Cloud).",
+    "questions": "Mô hình dịch vụ nào cung cấp một máy ảo nguyên bản để bạn tự cài hệ điều hành và ứng dụng?",
+    "detailed_content": "## Điện toán đám mây trong CCNA\nLợi ích lớn nhất của Cloud là Tính co giãn đàn hồi (Elasticity - Pay as you go). Cuối năm website tăng đột biến lượng truy cập, bạn chỉ cần bấm nút thuê thêm RAM/CPU trong 3 ngày, sau đó hạ cấu hình xuống để không tốn tiền.\n\n### Ba mô hình dịch vụ đám mây (Cloud Service Models)\n1. **IaaS (Infrastructure as a Service):** Nhà cung cấp cho bạn một Máy ảo (VM), Mạng Ảo, Ổ cứng. (Ví dụ: EC2 của AWS). Bạn phải tự cài Windows/Linux, tự vá lỗi bảo mật.\n2. **PaaS (Platform as a Service):** Cung cấp sẵn Môi trường lập trình (Database, Web Server). Lập trình viên chỉ cần ném Code lên là chạy. Không quan tâm Windows hay Linux bên dưới là gì.\n3. **SaaS (Software as a Service):** Phần mềm dùng ngay trên web. Bạn không quản lý bất cứ gì ngoài thông tin đăng nhập cá nhân (Ví dụ: Gmail, Office 365, Cisco Webex).",
+    "answer_explanation": "Đó là mô hình IaaS (Infrastructure as a Service). Với IaaS, bạn có toàn quyền điều khiển hệ điều hành (OS), được coi như bạn đang thuê một cục \"sắt\" phần cứng máy chủ trên mạng internet."
+  },
+  {
+    "id": 43,
+    "day": 43,
+    "title": "Giao thức SNMP, Syslog, NTP",
+    "short_content": "Bộ ba công cụ quản trị kinh điển: SNMP để giám sát sức khỏe thiết bị, Syslog để tập trung log nhật ký sự cố, và NTP để đồng bộ giờ giấc chuẩn xác.",
+    "questions": "SNMPv3 có ưu điểm gì vượt trội so với SNMPv2c?",
+    "detailed_content": "## Công cụ Quản trị Mạng\n\n### 1. SNMP (Simple Network Management Protocol)\nDùng một Server (NMS) liên tục \"chọc\" (Poll) vào Switch để hỏi: CPU đang bao nhiêu? Cổng Fa0/1 còn Up không? \n- Các thiết bị hỗ trợ SNMP có lưu trữ dữ liệu nội bộ gọi là MIB (Management Information Base).\n\n### 2. Syslog Server\nKhi cổng mạng bị đứt, Router sẽ văng ra một dòng cảnh báo (Log). Nếu Router tắt điện, Log này bị xóa. Kỹ thuật viên cấu hình trỏ toàn bộ Router gửi Log về một Máy Chủ Trung Tâm (Syslog Server) để lưu trữ vĩnh viễn phục vụ điều tra.\nCác Log có cấp độ từ 0 (Emergency - Khẩn cấp) đến 7 (Debugging - Phân tích gỡ lỗi).\n\n### 3. NTP (Network Time Protocol)\nKhi xảy ra sự cố sập mạng, bạn soi Syslog của 5 con Router. Nếu giờ giấc của 5 con chạy lung tung lệch nhau, bạn sẽ không bao giờ biết được con nào đứt trước, con nào đứt sau. NTP giúp đồng bộ giờ cả hệ thống chuẩn xác tới từng phần nghìn giây.",
+    "answer_explanation": "SNMPv3 có khả năng bảo mật toàn diện: Nó hỗ trợ Authentication (Xác thực bằng Username/Password thay vì chỉ dùng chuỗi Community String yếu kém) và Encryption (Mã hóa toàn bộ luồng dữ liệu giám sát bằng AES) để tránh hacker nghe lén thông tin hệ thống."
+  },
+  {
+    "id": 44,
+    "day": 44,
+    "title": "SDN (Software Defined Networking)",
+    "short_content": "SDN là cuộc cách mạng kiến trúc mạng: Tách biệt Bộ Não (Control Plane) khỏi Cơ Bắp (Data Plane) để quản trị mạng lập trình tự động tập trung.",
+    "questions": "Trong kiến trúc SDN truyền thống, giao thức phổ biến nào được Controller dùng để ra lệnh xuống các Switch?",
+    "detailed_content": "## Cách mạng SDN\nTrong mạng truyền thống, 100 con Switch là 100 cái não riêng biệt (Distributed Control Plane). Bạn phải login vào 100 con để gõ cấu hình bằng tay (Rất dễ sai sót).\n\n### Sự phân tách của SDN\nSDN lấy toàn bộ phần \"não bộ\" suy nghĩ tính toán (Control Plane) của 100 con Switch hút lên trên một con Máy Chủ Trung Tâm duy nhất (gọi là SDN Controller).\n- 100 con Switch vật lý giờ đây chỉ còn bộ phận \"cơ bắp\" (Data Plane) để đẩy gói tin cực nhanh.\n- Mọi quyết định mạng (như bảng định tuyến đi hướng nào) đều do Controller suy nghĩ tập trung rồi ném luật (Rules) xuống dưới bảng phần cứng của Switch.\n\nKết quả: Bạn chỉ cần ngồi tại Controller, thay đổi chính sách 1 lần bằng giao diện Web hoặc Code Python, Controller sẽ tự động thiết lập xuống 100 thiết bị trong 1 giây.",
+    "answer_explanation": "Giao thức OpenFlow. Đây là giao thức giao tiếp mảng Southbound (Phía Nam) nổi tiếng nhất trong thế giới SDN, dùng để nối giữa Máy chủ SDN Controller và các Switch vật lý bên dưới để đẩy các luồng (flow) điều khiển dữ liệu."
+  },
+  {
+    "id": 45,
+    "day": 45,
+    "title": "Cisco DNA Center (SDA)",
+    "short_content": "Giải pháp mạng SDN độc quyền của Cisco dành cho môi trường doanh nghiệp (Enterprise), giúp tự động hóa toàn bộ việc cấu hình hàng vạn thiết bị.",
+    "questions": "Tính năng Cisco DNA Assurance dùng công nghệ gì để phát hiện trước lỗi mạng?",
+    "detailed_content": "## Cisco DNA Center\nDNA Center chính là SDN Controller khổng lồ của Cisco.\nKhác biệt lớn so với mạng kiểu cũ: Kỹ sư không làm việc qua CLI (dòng lệnh) nhiều nữa. Trong DNA Center, bạn quản lý bằng **Intent-Based Networking (Mạng dựa trên Ý Định)**.\n\nVí dụ: Ý định của bạn là \"Cách ly toàn bộ máy tính Kế toán khỏi máy tính Lễ tân\". Trong quá khứ bạn phải ngồi viết ACL cồng kềnh. Với DNA Center, bạn chỉ cần chọn Group Kế toán và Group Lễ tân trên giao diện Web, bấm nút Deny. DNA Center sẽ tự động dịch ý định đó ra dòng lệnh và đẩy xuống hàng trăm Switch liên quan tự động cài đặt.\n\nDNA Center giao tiếp với ứng dụng bằng Northbound API (REST), và giao tiếp xuống Router/Switch bằng Southbound API (NETCONF/RESTCONF, SSH).",
+    "answer_explanation": "DNA Assurance ứng dụng Trí Tuệ Nhân Tạo (AI) và Machine Learning (Học máy) kết hợp cùng Phân tích dữ liệu lớn (Big Data). Nó thu thập dữ liệu (Telemetry) liên tục từ mạng để tìm ra các mô hình bất thường, dự đoán các điểm nghẽn trước khi người dùng kịp phàn nàn, và gợi ý cách khắc phục lỗi."
+  },
+  {
+    "id": 46,
+    "day": 46,
+    "title": "REST API là gì?",
+    "short_content": "API (Giao diện lập trình ứng dụng) là cách 2 phần mềm nói chuyện với nhau. REST API sử dụng chung giao thức HTTP (như lướt web) để quản lý mạng.",
+    "questions": "Phương thức (Method) HTTP nào trong REST API dùng để TẠO MỚI một tài nguyên?",
+    "detailed_content": "## Giao thức REST API\nKỹ sư mạng hiện đại không chỉ xài lệnh SSH, mà xài API để cấu hình thiết bị.\nAPI giống như người phục vụ nhà hàng. Bạn (Ứng dụng) đưa menu món ăn, người phục vụ (API) mang vào bếp (DNA Center), và bưng đồ ăn (Kết quả dữ liệu mạng) ra cho bạn.\n\n### Kiến trúc REST\nHoạt động qua HTTP, không lưu giữ trạng thái (Stateless). Bạn sử dụng các hành động CRUD (Create, Read, Update, Delete) quen thuộc:\n- **GET (Read):** Lấy dữ liệu (Ví dụ hỏi danh sách các Switch bị hỏng).\n- **POST (Create):** Tạo mới một dữ liệu (Tạo mới một VLAN).\n- **PUT/PATCH (Update):** Sửa đổi dữ liệu (Đổi tên VLAN).\n- **DELETE (Delete):** Xóa dữ liệu (Xóa VLAN).\n\nThiết bị sẽ trả lời bằng HTTP Status Code: 200 (Thành công), 400 (Bạn gửi lỗi), 401 (Chưa đăng nhập), 404 (Không tìm thấy), 500 (Server thiết bị sập).",
+    "answer_explanation": "Đó là phương thức POST. (GET dùng để Đọc dữ liệu, PUT dùng để Sửa/Ghi đè hoàn toàn dữ liệu, DELETE dùng để Xóa)."
+  },
+  {
+    "id": 47,
+    "day": 47,
+    "title": "Định dạng dữ liệu JSON và XML",
+    "short_content": "Khi phần mềm này nói chuyện qua API với phần mềm khác, chúng gửi dữ liệu cho nhau bằng chuỗi Text. JSON và XML là hai định dạng quy chuẩn thông dụng nhất để gói gọn chuỗi Text đó.",
+    "questions": "Định dạng JSON biểu diễn các thuộc tính (key-value) theo cấu trúc sử dụng các loại dấu ngoặc nào?",
+    "detailed_content": "## JSON (JavaScript Object Notation)\nJSON hiện nay là tiêu chuẩn mặc định của toàn bộ REST APIs trong mạng. Nó cực kỳ dễ đọc đối với cả máy tính và con người.\n\nVí dụ cấu trúc cấu hình 1 cổng Router bằng JSON:\n```json\n{\n  \"interface\": {\n    \"name\": \"GigabitEthernet0/1\",\n    \"enabled\": true,\n    \"ipAddress\": \"192.168.1.1\",\n    \"mtu\": 1500\n  }\n}\n```\n- Cặp Khóa/Giá trị (Key-value) được đặt trong dấu ngoặc kép.\n- Dữ liệu thuộc cùng 1 đối tượng được bọc trong `{ }`.\n- Danh sách mảng được bọc trong `[ ]`.\n\n## XML (eXtensible Markup Language)\nCũ hơn JSON, viết dưới dạng các thẻ tag đóng/mở (tương tự như code HTML lập trình Web). Hiện NETCONF (giao thức quản trị mạng sâu) vẫn dùng định dạng này.\nVí dụ XML:\n`<name>GigabitEthernet0/1</name>`",
+    "answer_explanation": "JSON sử dụng ngoặc nhọn `{ }` để định nghĩa một Đối tượng (Object), chứa nhiều cặp \"key\": \"value\". Nếu là một danh sách nhiều phần tử (Array - Mảng), nó sử dụng ngoặc vuông `[ ]`. Các đối tượng hoặc biến được ngăn cách nhau bởi dấu phẩy `,`."
+  },
+  {
+    "id": 48,
+    "day": 48,
+    "title": "Tự động hóa bằng Ansible, Puppet, Chef",
+    "short_content": "Bộ 3 công cụ Tự Động Hóa Cấu Hình (Configuration Management). Cả ba đều hoạt động để triển khai code cấu hình tự động thay con người.",
+    "questions": "Trong 3 công cụ trên, công cụ nào là Agentless (Không cần cài phần mềm theo dõi lên thiết bị bị điều khiển)?",
+    "detailed_content": "## Công cụ Quản lý Cấu hình (Config Management)\nNếu công ty muốn đổi DNS Server cho 500 con Router cùng lúc, làm thủ công mất 3 ngày. Dùng các công cụ này chỉ mất 1 nút bấm (chạy Script).\n\n### So sánh\n1. **Ansible (Của Red Hat):** Rất được mạng chuộng dùng vì nó **Agentless**. Bạn dùng một Máy chủ Ansible (Control Node), viết file cấu hình gọi là Playbooks (định dạng YAML). Máy chủ dùng giao thức SSH/NETCONF kết nối thẳng vào Router rồi đẩy lệnh cấu hình. Rất tiện lợi.\n2. **Puppet và Chef:** Yêu cầu bạn phải cài một phần mềm chạy ngầm (Agent) lên trên thiết bị bị quản trị. Phù hợp quản trị hàng nghìn máy chủ Linux (Server), ít phù hợp cho Router (vì không cài được Agent).\n\nĐặc tính chung của cả 3 là khả năng Idempotent: Chạy script 100 lần kết quả vẫn giống nhau, không gây lỗi hệ thống nếu đã cấu hình đúng rồi.",
+    "answer_explanation": "Đó chính là Ansible. Sự \"Agentless\" của Ansible là lý do kỹ sư mạng (Network Engineer) đặc biệt yêu thích nó. Router/Switch phần cứng không cho phép tự ý cài cắm thêm ứng dụng ngoài, vì vậy Ansible với việc dùng thẳng cổng SSH gốc để cấu hình trở nên cực kỳ phù hợp với Network Automation."
+  },
+  {
+    "id": 49,
+    "day": 49,
+    "title": "Kỹ năng khắc phục sự cố (Troubleshooting)",
+    "short_content": "Mạng lỗi có thể do cáp vật lý (Layer 1), lỗi MAC/STP (Layer 2) hoặc lỗi Routing (Layer 3). Nguyên tắc là chia nhỏ và cô lập vấn đề từ dưới lên (Bottom-up).",
+    "questions": "Khi lệnh 'ping' thành công nhưng bạn vẫn không vào được Website, lỗi thường nằm ở đâu?",
+    "detailed_content": "## Troubleshooting Framework\nKhi user kêu \"không có mạng\", một CCNA phải tiếp cận theo logic:\n\n1. **Bottom-Up (Từ dưới lên):** Kiểm tra cáp có đứt không (Lệnh `show ip interface brief`), đèn sáng xanh không (Layer 1)? Sau đó xem PC có nhận IP/MAC đúng không (Layer 2). Cuối cùng kiểm tra ping Gateway (Layer 3).\n2. **Divide and Conquer (Chia để trị):** Lấy lệnh `ping` làm trọng tâm. Ping default gateway xem lỗi ở LAN hay WAN. Ping ra `8.8.8.8` xem Internet có hoạt động. Ping `google.com` để kiểm tra phân giải DNS.\n\n### Lệnh siêu cấp\n- `show cdp neighbors`: Tìm xem mình đang cắm cáp vào con Switch/Router Cisco nào.\n- `traceroute` (hoặc `tracert` trên windows): Dò xem gói tin đi qua những ngã ba (Router) nào, và bị rơi/kẹt ở đúng chỗ nào.",
+    "answer_explanation": "Lỗi thường nằm ở Lớp Ứng Dụng (Application Layer - Layer 7) như dịch vụ DNS bị sai (chưa thể dịch tên miền google.com ra IP), hoặc tường lửa Firewall/ACL đang chặn port 80/443 của website, trong khi vẫn cho phép giao thức ICMP của lệnh ping chạy qua."
+  },
+  {
+    "id": 50,
+    "day": 50,
+    "title": "Ôn tập Hệ thống Lớp 2 (Switching)",
+    "short_content": "Tổng kết nhanh: VLAN chia nhỏ mạng. Trunking cõng nhiều mạng. DTP/VTP tự động hóa quản lý VLAN. STP/RSTP chống lặp vòng. EtherChannel gộp cáp băng thông.",
+    "questions": "Lệnh `switchport mode access` và `switchport port-security` được gõ ở chế độ nào?",
+    "detailed_content": "## Tổng hợp Switching\nNhìn lại sơ đồ mạng Campus của một doanh nghiệp vừa:\n\n1. **Phòng Kế Toán / IT:** Được chia bằng `VLAN 10` và `VLAN 20` trên các Switch Access (Catalyst 2960). \n2. **Dây nối giữa các Switch:** Bắt buộc cấu hình chế độ `Trunk`. Để tối ưu băng thông, kỹ sư kéo 2 dây gộp thành một `Port-Channel` thông qua `LACP`.\n3. **Tính ổn định:** Kỹ sư để nguyên `RSTP` chạy chống đứt mạng. Riêng cổng cắm PC Kế Toán, bật `Portfast` và `BPDU Guard`.\n4. **Bảo vệ cổng:** Kích hoạt `Port Security sticky` không cho kế toán cắm điện thoại lạ vào mạng để sạc lây nhiễm virus.\n5. **Trung tâm mạng:** Mọi cáp trunk đẩy luồng dữ liệu dồn về con Switch Layer 3 ở tầng Distribution. Nơi cấu hình các `SVI (interface vlan 10, vlan 20)` để định tuyến Inter-VLAN.",
+    "answer_explanation": "Được gõ ở chế độ Cấu hình cổng cụ thể (Interface Configuration Mode) - Tức là ở giao diện dòng lệnh dạng `Switch(config-if)#`. Bạn phải vào Global Mode, sau đó chọn cổng (VD: `interface fa0/1`) rồi mới gõ được các lệnh này."
+  },
+  {
+    "id": 51,
+    "day": 51,
+    "title": "Ôn tập Hệ thống Lớp 3 (Routing & Services)",
+    "short_content": "Tổng kết mạng L3: Định tuyến tĩnh/động tìm đường đi (Routing). ACL chặn dữ liệu độc. NAT cho phép ra Internet. DHCP cấp IP. FHRP (HSRP) dự phòng rớt mạng.",
+    "questions": "Trong cấu hình OSPF, tham số Area có tác dụng gì?",
+    "detailed_content": "## Tổng hợp Routing\n1. Các Router giao tiếp với nhau bằng `OSPF` (bắt buộc nhét tất cả vào `Area 0` để kết nối thông suốt).\n2. Để có mạng dự phòng, 2 Router Core được cấu hình `HSRP`, cấp Virtual IP làm Default Gateway duy nhất cho toàn bộ hệ thống bên dưới.\n3. Ở Edge Router (Router biên nối ra Internet), kỹ sư viết cấu hình `NAT Overload (PAT)` gộp chung hàng nghìn IP Private thành 1 IP Public mạng Viettel cấp.\n4. Kỹ sư dùng lệnh `ip route 0.0.0.0 0.0.0.0 [IP nhà mạng]` (Default Route) để chỉ điểm đẩy dữ liệu ra ngoài Internet.\n5. Đảm bảo an ninh, viết một `Extended ACL` tại cổng LAN cấm nhân viên truy cập Youtube giờ hành chính, nhưng vẫn cho làm việc bình thường.",
+    "answer_explanation": "Area giúp chia nhỏ vùng định tuyến OSPF. Nếu một mạng khổng lồ có 500 Router chạy trong 1 Area, thuật toán tính toán của chúng sẽ ngốn sạch CPU. Bằng cách chia làm các Area vệ tinh nhỏ (VD Area 1, 2) nối vào Area 0 (Backbone), thay đổi cáp rớt mạng ở Area 1 sẽ không bắt CPU của Router ở Area 2 phải tính toán lại, từ đó tối ưu hiệu suất toàn hệ thống cực lớn."
+  },
+  {
+    "id": 52,
+    "day": 52,
+    "title": "Chiến lược thi chứng chỉ CCNA 200-301",
+    "short_content": "Thi CCNA gồm khoảng 100 câu trắc nghiệm, kéo thả (Drag/Drop) và có thể có bài Lab mô phỏng thực hành, thực hiện trong 120 phút. Không được phép quay lại câu trước.",
+    "questions": "Kỹ năng thực hành cấu hình thiết bị có quan trọng để vượt qua kỳ thi CCNA không?",
+    "detailed_content": "## Sẵn sàng cho kỳ thi CCNA\nBạn đã nắm vững toàn bộ kiến thức qua 51 ngày học 5-phút. \n\n### Lời khuyên phòng thi:\n1. **Quản lý thời gian:** Bạn có hơn 1 phút cho mỗi câu hỏi. Đừng kẹt lại quá lâu ở những bảng IP Subnetting, hãy nhẩm thật nhanh.\n2. **Kỹ năng Loại trừ:** Cisco thường ra các đáp án \"đánh lừa\" cực kỳ giống nhau. Hãy đọc kỹ những từ khóa như (Standard vs Extended, Layer 2 vs Layer 3).\n3. **Mệnh lệnh Không lùi bước (No-Back):** Bài thi CCNA cấm bạn quay lại câu đã trả lời. Khi đã bấm Next, bạn không được hối hận. Chắc chắn rồi mới chuyển câu.\n4. **Bài Lab mô phỏng:** Bạn sẽ gặp giao diện CLI thật yêu cầu gõ lệnh cấu hình VLAN, OSPF, hoặc phân tích lỗi mạng từ các câu lệnh Show.\n\nChúc bạn vượt qua kỳ thi Cisco Certified Network Associate và tiến xa hơn trong sự nghiệp Network Engineer (CCNP, CCIE, NetDevOps)!",
+    "answer_explanation": "VÔ CÙNG QUAN TRỌNG. Không chỉ vì Cisco đã mang các bài thi mô phỏng Lab (Performance-Based Questions - PBQ) quay trở lại bài thi 200-301, mà việc thành thạo gõ lệnh và hiểu đầu ra (Output) của các lệnh `show` giúp bạn trả lời nhanh các câu hỏi lý thuyết tình huống vốn chiếm 60% thời lượng bài thi. Hãy ôn luyện Packet Tracer / GNS3 thật nhuần nhuyễn!"
+  }
+]
